@@ -2,7 +2,7 @@
   "mode": "native-checkpoint",
   "baseline_id": "baseline-1",
   "baseline_sha256": "a680950a1cbaa8f65634946f633bf0d8cae10ea884d550cc515cc0da887583f0",
-  "updated_at": "2026-12-11T13:12:19Z",
+  "updated_at": "2026-12-11T13:49:28Z",
   "runner_state": "untouched \u2014 development-state.json still reports every feature as pending",
   "reconciliation_required": true,
   "features": {
@@ -168,7 +168,26 @@
       "outstanding": "bid history and high bid depend on FEAT-007 (D-20); independent review"
     },
     "FEAT-007": {
-      "status": "pending"
+      "status": "verified_pending_review",
+      "completed_at": "2026-12-11T13:49:28Z",
+      "attempts": 1,
+      "coder_evidence": "development/reports/FEAT-007/native-coder.json",
+      "checks": [
+        {
+          "id": "backend-tests",
+          "exit_code": 0
+        },
+        {
+          "id": "backend-static",
+          "exit_code": 0
+        },
+        {
+          "id": "backend-regression",
+          "exit_code": 0
+        }
+      ],
+      "review_verdict": "not_reviewed",
+      "outstanding": "bidding UI (D-26); bid-specific rate limiting (D-25); independent review"
     },
     "FEAT-008": {
       "status": "pending"

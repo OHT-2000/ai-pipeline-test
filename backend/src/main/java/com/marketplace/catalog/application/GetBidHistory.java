@@ -18,9 +18,11 @@ public class GetBidHistory {
     private static final int MAX_SIZE = 100;
 
     private final CatalogRepository repository;
+    private final BidHistoryPort history;
 
-    public GetBidHistory(CatalogRepository repository) {
+    public GetBidHistory(CatalogRepository repository, BidHistoryPort history) {
         this.repository = repository;
+        this.history = history;
     }
 
     public Result<CatalogPage<BidView>> handle(UUID id, int page, int size) {
@@ -29,6 +31,8 @@ public class GetBidHistory {
         }
         int safePage = Math.max(page, 1);
         int safeSize = Math.min(Math.max(size, 20), MAX_SIZE);
-        return Result.ok(CatalogPage.of(List.<BidView>of(), safePage, safeSize, 0));
+        long total = history.count(id);
+        List<BidView> items = history.history(id, (safePage - 1) * safeSize, safeSize);
+        return Result.ok(CatalogPage.of(items, safePage, safeSize, total));
     }
 }

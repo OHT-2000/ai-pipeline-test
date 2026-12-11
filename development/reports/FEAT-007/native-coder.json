@@ -1,0 +1,133 @@
+{
+  "feature_id": "FEAT-007",
+  "baseline_id": "baseline-1",
+  "baseline_sha256": "a680950a1cbaa8f65634946f633bf0d8cae10ea884d550cc515cc0da887583f0",
+  "phase": "coder",
+  "mode": "native",
+  "agent": "coding-agent role pass \u2014 same session (no independent coder adapter configured)",
+  "completed_at": "2026-12-11T13:49:28Z",
+  "scope": "auction bidding engine, buy-now, automatic close and idempotency (backend)",
+  "checks": [
+    {
+      "id": "backend-tests",
+      "argv": [
+        "mvn",
+        "-B",
+        "-f",
+        "backend/pom.xml",
+        "test",
+        "-Dgroups=feature-007"
+      ],
+      "exit_code": 0,
+      "summary": "11 feature tests; full verify 71 tests",
+      "evidence": "development/reports/FEAT-007/backend-tests.log"
+    },
+    {
+      "id": "backend-static",
+      "argv": [
+        "mvn",
+        "-B",
+        "-f",
+        "backend/pom.xml",
+        "verify"
+      ],
+      "exit_code": 0,
+      "summary": "Checkstyle 0, PMD 0, SpotBugs 0",
+      "evidence": "development/reports/FEAT-007/backend-verify.log"
+    },
+    {
+      "id": "backend-regression",
+      "argv": [
+        "mvn",
+        "-B",
+        "-f",
+        "backend/pom.xml",
+        "verify"
+      ],
+      "exit_code": 0,
+      "summary": "all earlier feature tests still pass in the same run",
+      "evidence": "development/reports/FEAT-007/backend-verify.log"
+    }
+  ],
+  "acceptance_criteria": {
+    "AC-070": [
+      "TradingApiTest.firstBidAtStartPriceIsAccepted"
+    ],
+    "AC-071": [
+      "TradingApiTest.bidBelowMinimumIsRefused"
+    ],
+    "AC-072": [
+      "TradingApiTest.sellerCannotBid"
+    ],
+    "AC-073": [
+      "TradingApiTest.bidAfterEndIsRefused"
+    ],
+    "AC-074": [
+      "TradingApiTest.anonymousBidIsRefused"
+    ],
+    "AC-075": [
+      "TradingApiTest.concurrentEqualBidsAcceptOne"
+    ],
+    "AC-076": [
+      "TradingApiTest.closeAboveReserveSellsOnce"
+    ],
+    "AC-077": [
+      "TradingApiTest.closeBelowReserveExpires"
+    ],
+    "AC-078": [
+      "TradingApiTest.buyNowClosesTheAuction"
+    ],
+    "AC-079": [
+      "TradingApiTest.buyNowWithoutPriceIsRefused"
+    ],
+    "AC-080": [
+      "TradingApiTest.idempotencyKeyIsMandatory"
+    ]
+  },
+  "deviations": [
+    {
+      "id": "D-24",
+      "summary": "The auction row is created from the listing terms on first bid or close instead of at publish",
+      "reason": "keeps the selling module untouched",
+      "impact": "publishing an auction does not create auction state until it is used",
+      "requires_product_owner_acknowledgement": true
+    },
+    {
+      "id": "D-25",
+      "summary": "No bid-specific rate limit bucket",
+      "reason": "the platform limiter already covers authenticated requests",
+      "impact": "FR-710 relies on the general limiter",
+      "requires_product_owner_acknowledgement": true
+    },
+    {
+      "id": "D-26",
+      "summary": "No bidding UI yet",
+      "reason": "session budget",
+      "impact": "the detail page still offers a login prompt rather than a bid form",
+      "requires_product_owner_acknowledgement": true
+    },
+    {
+      "id": "D-27",
+      "summary": "marketplace_order is created here as the OrderPort implementation",
+      "reason": "AC-076 and AC-078 require an order to exist",
+      "impact": "FEAT-008 owns the full order flow and may extend the table",
+      "requires_product_owner_acknowledgement": true
+    },
+    {
+      "id": "D-28",
+      "summary": "No independent review",
+      "reason": "no reviewer adapter configured",
+      "impact": "gate recorded as verified_pending_review",
+      "requires_product_owner_acknowledgement": true
+    }
+  ],
+  "notes": [
+    "AC-075 runs two threads against the real PostgreSQL container and asserts one accepted bid and one MARKETPLACE_BID_OUTBID",
+    "idempotency replay compares JSON semantically because the platform stores the body as jsonb",
+    "the platform already owned scheduled_job_run and idempotency_key, so V006 reuses both"
+  ],
+  "self_review_fixes": [
+    "ArchUnit rejected a catalog/trading package cycle; the catalog now computes reserve state locally",
+    "SpotBugs rejected unboxing-then-reboxing in the outbid metadata"
+  ]
+}

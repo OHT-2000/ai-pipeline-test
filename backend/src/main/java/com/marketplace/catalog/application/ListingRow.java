@@ -11,7 +11,7 @@ public record ListingRow(UUID id, String title, String description, String condi
                          Instant auctionEndsAt, Instant publishedAt, String categorySlug, String categoryName,
                          UUID sellerId, String sellerDisplayName, String sellerCity, String sellerEmail,
                          String sellerPhone, boolean sellerContactSharing, String sellerStatus,
-                         String primaryImageKey) {
+                         String primaryImageKey, int bidCount, Long currentHighMinor) {
 
     public BigDecimal priceOrStart() {
         Long amount = priceAmountMinor != null ? priceAmountMinor : auctionStartMinor;
