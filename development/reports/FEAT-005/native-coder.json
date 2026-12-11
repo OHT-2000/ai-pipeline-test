@@ -1,0 +1,103 @@
+{
+  "feature_id": "FEAT-005",
+  "baseline_id": "baseline-1",
+  "baseline_sha256": "a680950a1cbaa8f65634946f633bf0d8cae10ea884d550cc515cc0da887583f0",
+  "phase": "coder",
+  "mode": "native-checkpoint",
+  "agent": "coding-agent role pass \u2014 same session (no independent coder adapter configured)",
+  "completed_at": "2026-12-11T12:41:15Z",
+  "scope": "backend only; the seller editor UI and its tests are not written yet",
+  "checks": [
+    {
+      "id": "backend-tests",
+      "argv": [
+        "mvn",
+        "-B",
+        "-f",
+        "backend/pom.xml",
+        "test",
+        "-Dgroups=feature-005"
+      ],
+      "exit_code": 0,
+      "summary": "15 feature tests (9 API, 6 rules); full verify 52 tests",
+      "evidence": "development/reports/FEAT-005/backend-tests.log"
+    },
+    {
+      "id": "backend-static",
+      "argv": [
+        "mvn",
+        "-B",
+        "-f",
+        "backend/pom.xml",
+        "verify"
+      ],
+      "exit_code": 0,
+      "summary": "Checkstyle 0, PMD 0, SpotBugs 0",
+      "evidence": "development/reports/FEAT-005/backend-verify.log"
+    }
+  ],
+  "acceptance_criteria": {
+    "AC-040": [
+      "ListingApiTest.createDraftIsPrivate"
+    ],
+    "AC-041": [
+      "ListingApiTest.publishWithImageMakesActive"
+    ],
+    "AC-042": [
+      "ListingApiTest.publishWithoutImageIsRejected"
+    ],
+    "AC-043": [
+      "ListingApiTest.nonOwnerIsRefused"
+    ],
+    "AC-044": [
+      "ListingApiTest.staleVersionConflicts"
+    ],
+    "AC-045": [
+      "ListingApiTest.termsAreValidated",
+      "ListingRulesTest.priceMustBeWithinRange",
+      "ListingRulesTest.auctionWindowIsBounded"
+    ],
+    "AC-046": [
+      "ListingApiTest.archiveEndsTheListing"
+    ],
+    "AC-047": [
+      "ListingApiTest.uploadsAreValidated",
+      "ListingRulesTest.imageUploadsAreValidated"
+    ],
+    "AC-048": [
+      "ListingApiTest.activeListingKeepsHistory"
+    ]
+  },
+  "partial_acceptance_criteria": {
+    "AC-040": "DRAFT status and workspace visibility verified; 'does not appear in the public catalog' needs FEAT-006.",
+    "AC-041": "ACTIVE status verified; anonymous catalog visibility needs FEAT-006.",
+    "AC-043": "A non-owner is refused with MARKETPLACE_NOT_OWNER; the admin variant shares the same code path but is not exercised with an admin token."
+  },
+  "deviations": [
+    {
+      "id": "D-16",
+      "summary": "Tests use adobe/s3mock instead of MinIO",
+      "reason": "the minio/minio image cannot be pulled in this sandbox",
+      "impact": "same S3 API through the same adapter; A-11 allows any S3-compatible store",
+      "requires_product_owner_acknowledgement": true
+    },
+    {
+      "id": "D-17",
+      "summary": "Tests write the object with the storage adapter rather than issuing the presigned PUT",
+      "reason": "keeps the suite independent of s3mock's presigned-URL handling",
+      "impact": "the presigned URL is asserted non-blank but the PUT leg itself is unverified",
+      "requires_product_owner_acknowledgement": true
+    },
+    {
+      "id": "D-18",
+      "summary": "FEAT-005 frontend (seller editor) is not implemented",
+      "reason": "session budget",
+      "impact": "the frontend-tests check in the FEAT-005 gate cannot pass yet",
+      "requires_product_owner_acknowledgement": true
+    }
+  ],
+  "self_review_fixes": [
+    "unused import and unused local caught by Checkstyle and PMD",
+    "AC-047 asserted a global media count and was corrected to a before/after delta"
+  ]
+}
