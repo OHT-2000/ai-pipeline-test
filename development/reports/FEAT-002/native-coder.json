@@ -1,0 +1,219 @@
+{
+  "feature_id": "FEAT-002",
+  "baseline_id": "baseline-1",
+  "baseline_sha256": "a680950a1cbaa8f65634946f633bf0d8cae10ea884d550cc515cc0da887583f0",
+  "phase": "coder",
+  "mode": "native-checkpoint",
+  "agent": "coding-agent role pass \u2014 same session, OpenHands agent (no independent coder adapter configured)",
+  "completed_at": "2026-12-11T10:49:09Z",
+  "environment": {
+    "node": "24.22.3",
+    "npm": "12.x",
+    "vite": "6.4.6",
+    "react": "19",
+    "vitest": "3.2.7",
+    "msw": "2"
+  },
+  "changed_paths": [
+    ".dockerignore",
+    "frontend/eslint.config.js",
+    "frontend/package-lock.json",
+    "frontend/package.json",
+    "frontend/src/app/__tests__/accessibility.test.tsx",
+    "frontend/src/app/__tests__/apiErrors.test.tsx",
+    "frontend/src/app/__tests__/header.test.tsx",
+    "frontend/src/app/__tests__/notFound.test.tsx",
+    "frontend/src/app/__tests__/tokenRefresh.test.tsx",
+    "frontend/src/app/layout.tsx",
+    "frontend/src/app/providers.tsx",
+    "frontend/src/app/router.tsx",
+    "frontend/src/components/errorBoundary.tsx",
+    "frontend/src/components/errorPanel.tsx",
+    "frontend/src/components/footer.tsx",
+    "frontend/src/components/header.tsx",
+    "frontend/src/components/noAccessPage.tsx",
+    "frontend/src/components/notFoundPage.tsx",
+    "frontend/src/components/pageShell.tsx",
+    "frontend/src/components/requireAuth.tsx",
+    "frontend/src/components/requireRole.tsx",
+    "frontend/src/features/account/AccountPage.tsx",
+    "frontend/src/features/admin/AdminPage.tsx",
+    "frontend/src/features/auth/LoginPage.tsx",
+    "frontend/src/features/auth/RegisterPage.tsx",
+    "frontend/src/features/catalog/CatalogPage.tsx",
+    "frontend/src/features/home/HomePage.tsx",
+    "frontend/src/features/inquiries/InquiriesPage.tsx",
+    "frontend/src/features/listing/ListingDetailPage.tsx",
+    "frontend/src/features/moderation/ModerationPage.tsx",
+    "frontend/src/features/orders/OrdersPage.tsx",
+    "frontend/src/features/selling/SellPage.tsx",
+    "frontend/src/lib/apiClient.ts",
+    "frontend/src/lib/errors.ts",
+    "frontend/src/lib/money.ts",
+    "frontend/src/lib/navigation.ts",
+    "frontend/src/lib/refresh.ts",
+    "frontend/src/lib/session.ts",
+    "frontend/src/main.tsx",
+    "frontend/src/styles/global.css",
+    "frontend/src/styles/tokens.css",
+    "frontend/src/test/renderApp.tsx",
+    "frontend/src/test/server.ts",
+    "frontend/src/test/setup.ts",
+    "frontend/tsconfig.json",
+    "frontend/vite.config.ts"
+  ],
+  "checks": [
+    {
+      "id": "frontend-lint",
+      "argv": [
+        "npm",
+        "--prefix",
+        "frontend",
+        "run",
+        "lint"
+      ],
+      "exit_code": 0,
+      "summary": "ESLint clean",
+      "evidence": "development/reports/FEAT-002/lint.log"
+    },
+    {
+      "id": "frontend-typecheck",
+      "argv": [
+        "npm",
+        "--prefix",
+        "frontend",
+        "run",
+        "typecheck"
+      ],
+      "exit_code": 0,
+      "summary": "tsc --noEmit clean",
+      "evidence": "development/reports/FEAT-002/typecheck.log"
+    },
+    {
+      "id": "frontend-tests",
+      "argv": [
+        "npm",
+        "--prefix",
+        "frontend",
+        "run",
+        "test",
+        "--",
+        "--run",
+        "src/app"
+      ],
+      "exit_code": 0,
+      "summary": "5 files, 13 tests, 0 failures",
+      "evidence": "development/reports/FEAT-002/tests.log"
+    },
+    {
+      "id": "frontend-build",
+      "argv": [
+        "npm",
+        "--prefix",
+        "frontend",
+        "run",
+        "build"
+      ],
+      "exit_code": 0,
+      "summary": "AC-010 build: dist 372 kB JS / 118 kB gzip",
+      "evidence": "development/reports/FEAT-002/build.log"
+    },
+    {
+      "id": "frontend-image",
+      "argv": [
+        "docker",
+        "build",
+        "-f",
+        "frontend/Dockerfile",
+        "-t",
+        "marketplace-frontend:feat-002",
+        "."
+      ],
+      "exit_code": 0,
+      "summary": "multi-stage image builds",
+      "evidence": "development/reports/FEAT-002/docker-build.log"
+    },
+    {
+      "id": "deploy-smoke",
+      "argv": [
+        "curl",
+        "http://localhost:18080/catalog/42"
+      ],
+      "exit_code": 0,
+      "summary": "deep link 200 with SPA entry, asset 200, /actuator 404",
+      "evidence": "development/reports/FEAT-002/deploy-smoke.log"
+    },
+    {
+      "id": "compose-config",
+      "argv": [
+        "docker",
+        "compose",
+        "-f",
+        "infra/docker-compose.yml",
+        "config",
+        "--quiet"
+      ],
+      "exit_code": 0,
+      "summary": "compose model valid",
+      "evidence": "development/reports/FEAT-002/compose-config.log"
+    }
+  ],
+  "acceptance_criteria": {
+    "AC-010": [
+      "frontend-lint",
+      "frontend-typecheck",
+      "frontend-build"
+    ],
+    "AC-011": [
+      "src/app/__tests__/notFound.test.tsx"
+    ],
+    "AC-012": [
+      "src/app/__tests__/apiErrors.test.tsx (2 tests)"
+    ],
+    "AC-013": [
+      "src/app/__tests__/header.test.tsx (3 tests)"
+    ],
+    "AC-014": [
+      "src/app/__tests__/tokenRefresh.test.tsx (3 tests)"
+    ],
+    "AC-015": [
+      "src/app/__tests__/accessibility.test.tsx (4 tests)"
+    ]
+  },
+  "deviations": [
+    {
+      "id": "D-04",
+      "summary": "Tests render the route table with a memory (non-data) router",
+      "reason": "react-router's data router constructs Request objects that jsdom's AbortSignal cannot satisfy (undici interop), causing unhandled rejections during navigation",
+      "impact": "same route table, guards and navigation API; production still uses createBrowserRouter",
+      "requires_product_owner_acknowledgement": true
+    },
+    {
+      "id": "D-05",
+      "summary": "axe colour-contrast rule disabled in jsdom",
+      "reason": "jsdom has no canvas or layout engine; the rule can only return incomplete",
+      "impact": "contrast must be verified in a real browser; all other axe rules run",
+      "requires_product_owner_acknowledgement": true
+    },
+    {
+      "id": "D-06",
+      "summary": "Responsive widths 360/1280 are simulated via window.innerWidth",
+      "reason": "jsdom does not lay out; the test documents intent but cannot prove layout",
+      "impact": "responsive behaviour needs a browser check (Playwright) later",
+      "requires_product_owner_acknowledgement": true
+    },
+    {
+      "id": "D-07",
+      "summary": "Login form posts to /auth/login although authentication is FEAT-003",
+      "reason": "the shell needs a working error path and route; no session logic beyond storing the returned token",
+      "impact": "FEAT-003 replaces the placeholder endpoint wiring",
+      "requires_product_owner_acknowledgement": true
+    }
+  ],
+  "self_review_fixes": [
+    "nginx failed to start when the backend host was unresolvable; upstream is now resolved at request time",
+    "unused createMemoryRouter factory removed",
+    "API client is no longer recreated on every provider render (stable default callback)",
+    "returnTo now derives from the router location instead of window.location"
+  ]
+}

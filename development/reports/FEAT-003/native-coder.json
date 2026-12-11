@@ -1,0 +1,150 @@
+{
+  "feature_id": "FEAT-003",
+  "baseline_id": "baseline-1",
+  "baseline_sha256": "a680950a1cbaa8f65634946f633bf0d8cae10ea884d550cc515cc0da887583f0",
+  "phase": "coder",
+  "mode": "native-checkpoint",
+  "agent": "coding-agent role pass \u2014 same session (no independent coder adapter configured)",
+  "completed_at": "2026-12-11T11:18:35Z",
+  "checks": [
+    {
+      "id": "backend-tests",
+      "argv": [
+        "mvn",
+        "-B",
+        "-f",
+        "backend/pom.xml",
+        "test",
+        "-Dgroups=feature-003"
+      ],
+      "exit_code": 0,
+      "summary": "10 identity tests; full suite 31 tests, 0 failures",
+      "evidence": "development/reports/FEAT-003/backend-tests.log"
+    },
+    {
+      "id": "backend-static",
+      "argv": [
+        "mvn",
+        "-B",
+        "-f",
+        "backend/pom.xml",
+        "verify",
+        "-DskipTests"
+      ],
+      "exit_code": 0,
+      "summary": "Checkstyle 0, PMD 0, SpotBugs 0",
+      "evidence": "development/reports/FEAT-003/backend-static.log"
+    },
+    {
+      "id": "frontend-tests",
+      "argv": [
+        "npm",
+        "--prefix",
+        "frontend",
+        "run",
+        "test",
+        "--",
+        "--run",
+        "src/features/auth"
+      ],
+      "exit_code": 0,
+      "summary": "4 auth tests; full frontend suite 17 tests",
+      "evidence": "development/reports/FEAT-003/frontend-auth-tests.log"
+    },
+    {
+      "id": "frontend-typecheck",
+      "argv": [
+        "npm",
+        "--prefix",
+        "frontend",
+        "run",
+        "typecheck"
+      ],
+      "exit_code": 0,
+      "evidence": "development/reports/FEAT-003/frontend-typecheck.log"
+    },
+    {
+      "id": "frontend-lint",
+      "argv": [
+        "npm",
+        "--prefix",
+        "frontend",
+        "run",
+        "lint"
+      ],
+      "exit_code": 0,
+      "evidence": "development/reports/FEAT-003/frontend-lint.log"
+    }
+  ],
+  "acceptance_criteria": {
+    "AC-020": [
+      "IdentityApiTest.registrationCreatesActiveAccountWithArgon2Hash"
+    ],
+    "AC-021": [
+      "IdentityApiTest.duplicateEmailInDifferentCaseIsRejected"
+    ],
+    "AC-022": [
+      "IdentityApiTest.weakPasswordIsRejected",
+      "authFlow.test.tsx AC-022"
+    ],
+    "AC-023": [
+      "IdentityApiTest.loginIssuesShortLivedTokenAndHardenedCookie"
+    ],
+    "AC-024": [
+      "IdentityApiTest.fiveFailuresLockTheAccount"
+    ],
+    "AC-025": [
+      "IdentityApiTest.refreshRotationDetectsReuse"
+    ],
+    "AC-026": [
+      "IdentityApiTest.logoutRevokesTheFamily"
+    ],
+    "AC-027": [
+      "IdentityApiTest.passwordResetIsIndistinguishableAndRevokesSessions",
+      "authFlow.test.tsx AC-027"
+    ],
+    "AC-028": [
+      "IdentityApiTest.contactSharingIsConsentedAndAudited",
+      "authFlow.test.tsx AC-028 (account level)"
+    ]
+  },
+  "partial_acceptance_criteria": {
+    "AC-028": "Account-level consent, audit rows and the flag are verified. 'Appears in the public listing detail' needs FEAT-005/006 and is carried to FEAT-006."
+  },
+  "deviations": [
+    {
+      "id": "D-08",
+      "summary": "FlywayMigrationTest no longer hard-codes one migration",
+      "reason": "V002 legitimately adds a second",
+      "impact": "same invariant, count derived from the classpath",
+      "requires_product_owner_acknowledgement": true
+    },
+    {
+      "id": "D-09",
+      "summary": "JWT filter uses an explicit protected-prefix list, not deny-by-default",
+      "reason": "AC-002 requires unknown paths to 404, which deny-by-default would turn into 401",
+      "impact": "new protected modules must add their prefix",
+      "requires_product_owner_acknowledgement": true
+    },
+    {
+      "id": "D-10",
+      "summary": "AC-028 listing projection deferred to FEAT-006",
+      "reason": "no listings yet",
+      "impact": "carryover criterion",
+      "requires_product_owner_acknowledgement": true
+    },
+    {
+      "id": "D-11",
+      "summary": "Rate limiting disabled in tests and untested by automation",
+      "reason": "10/min would make the suite flaky",
+      "impact": "RULE-106 unverified",
+      "requires_product_owner_acknowledgement": true
+    }
+  ],
+  "self_review_fixes": [
+    "registration returned an empty roles array; USER is now always present",
+    "profile update bound an Instant where JDBC needs a Timestamp (500 on PATCH /me)",
+    "JWT filter turned unknown API paths into 401 and broke AC-002",
+    "three compile-time type errors and unused imports fixed"
+  ]
+}

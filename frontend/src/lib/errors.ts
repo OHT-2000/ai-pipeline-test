@@ -19,6 +19,9 @@ export const NETWORK_ERROR_CODE = 'MARKETPLACE_NETWORK_ERROR';
 
 const MESSAGES: Record<string, string> = {
   MARKETPLACE_VALIDATION_FAILED: 'Some of the details you entered are not valid.',
+  MARKETPLACE_WEAK_PASSWORD: 'Choose a stronger password.',
+  MARKETPLACE_CONSENT_REQUIRED: 'Please accept the terms and the privacy policy.',
+  MARKETPLACE_EMAIL_TAKEN: 'That email address is already registered.',
   MARKETPLACE_UNAUTHENTICATED: 'Please log in to continue.',
   MARKETPLACE_FORBIDDEN: 'You do not have permission to do that.',
   MARKETPLACE_NOT_FOUND: 'We could not find what you were looking for.',

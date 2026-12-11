@@ -1,5 +1,16 @@
 app:
   version: ${APP_VERSION:dev}
+  jwt:
+    secret: ${JWT_SECRET:local-development-secret-change-me-32-bytes}
+    issuer: marketplace
+    access-ttl-seconds: 900
+  refresh:
+    cookie-name: marketplace_refresh
+    cookie-secure: ${COOKIE_SECURE:true}
+    ttl-days: 14
+  rate-limit:
+    enabled: ${AUTH_RATE_LIMIT_ENABLED:true}
+    auth-per-minute: ${AUTH_RATE_LIMIT_PER_MINUTE:10}
 
 spring:
   application:

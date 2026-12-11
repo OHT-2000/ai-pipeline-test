@@ -125,3 +125,16 @@ backend host is unresolvable) was found and fixed during the review. Review rema
 
 `development/development-state.json` is still untouched; native progress now records FEAT-001 and FEAT-002
 as done.
+
+## FEAT-003 delivered — identity (2026-12-11)
+
+| # | Stage | From → To | Inputs | Outputs | Result |
+|---|---|---|---|---|---|
+| H-012 | Coder + reviewer (same-session role passes) | FEAT-002 → FEAT-003 | `specifications/features/FEAT-003.md`, `contracts/api-v1.md` §3 | `identity/{domain,application,infrastructure,api}`, `V002__identity.sql`, 10 backend tests, 4 frontend auth tests | pass with carryover: 31 backend tests, 17 frontend tests, static clean |
+
+Implementation: Argon2id hashes, HS256 access tokens (15 min), rotating refresh families with reuse
+detection, lockout after five failures, identical password-reset acknowledgements, consent evidence,
+contact sharing opt-in with audit rows.
+
+Deviations D-08…D-11 need acknowledgement; AC-028's public listing projection carries to FEAT-006.
+Review: same-session, pass with carryover, six minor findings (R-13…R-18).

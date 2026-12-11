@@ -2,10 +2,12 @@ import type { RouteObject } from 'react-router-dom';
 import { NotFoundPage } from '../components/notFoundPage';
 import { RequireAuth } from '../components/requireAuth';
 import { RequireRole } from '../components/requireRole';
-import { AccountPage } from '../features/account/AccountPage';
+import { ProfilePage } from '../features/account/ProfilePage';
 import { AdminPage } from '../features/admin/AdminPage';
 import { LoginPage } from '../features/auth/LoginPage';
+import { ForgotPasswordPage } from '../features/auth/ForgotPasswordPage';
 import { RegisterPage } from '../features/auth/RegisterPage';
+import { ResetPasswordPage } from '../features/auth/ResetPasswordPage';
 import { CatalogPage } from '../features/catalog/CatalogPage';
 import { HomePage } from '../features/home/HomePage';
 import { InquiriesPage } from '../features/inquiries/InquiriesPage';
@@ -25,6 +27,8 @@ export const routes: RouteObject[] = [
       { path: 'listings/:id', element: <ListingDetailPage /> },
       { path: 'login', element: <LoginPage /> },
       { path: 'register', element: <RegisterPage /> },
+      { path: 'forgot-password', element: <ForgotPasswordPage /> },
+      { path: 'reset-password', element: <ResetPasswordPage /> },
       {
         path: 'sell',
         element: (
@@ -37,7 +41,7 @@ export const routes: RouteObject[] = [
         path: 'account',
         element: (
           <RequireAuth>
-            <AccountPage />
+            <ProfilePage />
           </RequireAuth>
         ),
       },

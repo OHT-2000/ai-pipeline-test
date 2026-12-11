@@ -33,17 +33,23 @@ class FlywayMigrationTest {
     @Test
     @DisplayName("AC-005: migrations apply from an empty database and a second run is a no-op")
     void migrations_applyOnceAndAreIdempotent() throws Exception {
+        int expected = migrationCount();
         MigrateResult first = flyway().migrate();
 
-        assertThat(first.migrationsExecuted).isEqualTo(1);
-        assertThat(flyway().info().applied()).hasSize(1);
+        assertThat(first.migrationsExecuted).isEqualTo(expected);
+        assertThat(flyway().info().applied()).hasSize(expected);
         assertThat(tableNames()).contains("audit_log", "idempotency_key", "scheduled_job_run",
-                "flyway_schema_history");
+                "flyway_schema_history", "app_user", "refresh_token", "consent_record");
 
         MigrateResult second = flyway().migrate();
 
         assertThat(second.migrationsExecuted).isZero();
-        assertThat(flyway().info().applied()).hasSize(1);
+        assertThat(flyway().info().applied()).hasSize(expected);
+    }
+
+    private static int migrationCount() throws Exception {
+        return new org.springframework.core.io.support.PathMatchingResourcePatternResolver()
+                .getResources("classpath:db/migration/V*.sql").length;
     }
 
     @Test

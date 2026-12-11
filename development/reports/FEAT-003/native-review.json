@@ -1,0 +1,68 @@
+{
+  "feature_id": "FEAT-003",
+  "phase": "review",
+  "reviewer": "qa-reviewer role pass \u2014 same session as the coder (NOT independent)",
+  "reviewed_at": "2026-12-11T11:18:35Z",
+  "verdict": "pass_with_carryover",
+  "blocker_findings": [],
+  "major_findings": [],
+  "minor_findings": [
+    {
+      "id": "R-13",
+      "summary": "AC-028 listing projection unverified until FEAT-006",
+      "status": "open"
+    },
+    {
+      "id": "R-14",
+      "summary": "RULE-106 rate limiting has no automated test",
+      "status": "open"
+    },
+    {
+      "id": "R-15",
+      "summary": "LoggingMailer writes the reset token at DEBUG; POC only",
+      "status": "open"
+    },
+    {
+      "id": "R-16",
+      "summary": "Invalid reset tokens use VALIDATION_FAILED (no dedicated code in the frozen catalogue)",
+      "status": "open"
+    },
+    {
+      "id": "R-17",
+      "summary": "Expired refresh/reset tokens are never purged",
+      "status": "open"
+    },
+    {
+      "id": "R-18",
+      "summary": "Protected routes depend on an explicit prefix list (D-09)",
+      "status": "open"
+    }
+  ],
+  "verified_acceptance_criteria": [
+    "AC-020",
+    "AC-021",
+    "AC-022",
+    "AC-023",
+    "AC-024",
+    "AC-025",
+    "AC-026",
+    "AC-027"
+  ],
+  "partially_verified_acceptance_criteria": [
+    "AC-028"
+  ],
+  "spec_compliance": {
+    "no_frozen_file_edited": true,
+    "no_acceptance_criterion_weakened": true,
+    "no_secrets_in_code": true,
+    "argon2id_hashes_only": true,
+    "refresh_tokens_stored_hashed": true,
+    "contact_sharing_opt_in_and_audited": true
+  },
+  "residual_risks": [
+    "review is not independent",
+    "no automated rate-limit test",
+    "no token purge job"
+  ],
+  "recommendation": "accept FEAT-003 with the AC-028 carryover; next is FEAT-004"
+}
