@@ -1,0 +1,75 @@
+{
+  "feature_id": "FEAT-002",
+  "phase": "review",
+  "reviewer": "qa-reviewer role pass \u2014 same session as the coder (NOT independent)",
+  "reviewed_at": "2026-12-11T10:49:09Z",
+  "verdict": "pass",
+  "blocker_findings": [],
+  "major_findings": [],
+  "minor_findings": [
+    {
+      "id": "R-08",
+      "summary": "Fixed during review: nginx refused to start outside the compose network because proxy_pass resolved 'backend' at startup; now resolved per request",
+      "status": "resolved"
+    },
+    {
+      "id": "R-09",
+      "summary": "Colour contrast and true responsive layout are not machine-verified (D-05, D-06); a browser-based axe run is required before any public deployment",
+      "status": "open"
+    },
+    {
+      "id": "R-10",
+      "summary": "Bundle is 372 kB (118 kB gzip); acceptable for a shell, but feature pages should be route-split as they arrive",
+      "status": "open"
+    },
+    {
+      "id": "R-11",
+      "summary": "RequireAuth/RequireRole are client-side affordances only; the server must remain the enforcement point (as specified)",
+      "status": "open"
+    },
+    {
+      "id": "R-12",
+      "summary": "Access tokens live in module memory per tab; a second tab has its own session and must refresh independently",
+      "status": "open"
+    }
+  ],
+  "verified_acceptance_criteria": [
+    "AC-010",
+    "AC-011",
+    "AC-012",
+    "AC-013",
+    "AC-014",
+    "AC-015"
+  ],
+  "checks_reproduced": [
+    {
+      "id": "frontend-lint",
+      "exit_code": 0
+    },
+    {
+      "id": "frontend-typecheck",
+      "exit_code": 0
+    },
+    {
+      "id": "frontend-tests",
+      "exit_code": 0,
+      "result": "13 tests"
+    },
+    {
+      "id": "compose-config",
+      "exit_code": 0
+    }
+  ],
+  "spec_compliance": {
+    "no_frozen_file_edited": true,
+    "no_acceptance_criterion_weakened": true,
+    "no_mock_of_persistence": true,
+    "tests_live_under_src_app_so_the_gate_runs_them": true
+  },
+  "residual_risks": [
+    "review is not independent",
+    "no browser-level accessibility or layout verification",
+    "login page is wired to an endpoint that FEAT-003 has not implemented yet"
+  ],
+  "recommendation": "accept FEAT-002 and proceed to FEAT-003 (identity), which enables real login and the coverage gate"
+}

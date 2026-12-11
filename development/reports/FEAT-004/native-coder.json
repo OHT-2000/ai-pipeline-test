@@ -1,0 +1,110 @@
+{
+  "feature_id": "FEAT-004",
+  "baseline_id": "baseline-1",
+  "baseline_sha256": "a680950a1cbaa8f65634946f633bf0d8cae10ea884d550cc515cc0da887583f0",
+  "phase": "coder",
+  "mode": "native-checkpoint",
+  "agent": "coding-agent role pass \u2014 same session (no independent coder adapter configured)",
+  "completed_at": "2026-12-11T11:55:03Z",
+  "checks": [
+    {
+      "id": "backend-tests",
+      "argv": [
+        "mvn",
+        "-B",
+        "-f",
+        "backend/pom.xml",
+        "test",
+        "-Dgroups=feature-004"
+      ],
+      "exit_code": 0,
+      "summary": "6 role tests; full verify 37 tests, 0 failures",
+      "evidence": "development/reports/FEAT-004/backend-verify.log"
+    },
+    {
+      "id": "backend-static",
+      "argv": [
+        "mvn",
+        "-B",
+        "-f",
+        "backend/pom.xml",
+        "verify",
+        "-DskipTests"
+      ],
+      "exit_code": 0,
+      "summary": "Checkstyle 0, PMD 0, SpotBugs 0",
+      "evidence": "development/reports/FEAT-004/backend-verify.log"
+    },
+    {
+      "id": "frontend-tests",
+      "argv": [
+        "npm",
+        "--prefix",
+        "frontend",
+        "run",
+        "test",
+        "--",
+        "--run",
+        "src/features/admin-users"
+      ],
+      "exit_code": 0,
+      "summary": "2 admin tests; full frontend suite 19 tests",
+      "evidence": "development/reports/FEAT-004/frontend-admin-tests.log"
+    }
+  ],
+  "acceptance_criteria": {
+    "AC-030": [
+      "RoleAdministrationTest.newUserCannotListUsers"
+    ],
+    "AC-031": [
+      "RoleAdministrationTest.grantTakesEffectImmediately",
+      "userList.test.tsx AC-031"
+    ],
+    "AC-032": [
+      "RoleAdministrationTest.moderatorCannotGrantRoles",
+      "userList.test.tsx AC-032"
+    ],
+    "AC-033": [
+      "RoleAdministrationTest.adminCannotRevokeOwnRole"
+    ],
+    "AC-034": [
+      "RoleAdministrationTest.lastAdminCannotBeDemoted"
+    ],
+    "AC-035": [
+      "RoleAdministrationTest.roleChangesAreAuditedOnce"
+    ]
+  },
+  "deviations": [
+    {
+      "id": "D-12",
+      "summary": "AC-031 is verified through the ADMIN-gated endpoint rather than a moderator endpoint",
+      "reason": "no moderator endpoint exists until FEAT-010",
+      "impact": "the mechanism under test (per-request role resolution without re-login) is identical",
+      "requires_product_owner_acknowledgement": true
+    },
+    {
+      "id": "D-13",
+      "summary": "V003 contains only a composite index because user_role was created in V002",
+      "reason": "identity needs the table to resolve roles, so splitting it would break FEAT-003",
+      "impact": "migration history differs from the spec text, schema is equivalent",
+      "requires_product_owner_acknowledgement": true
+    },
+    {
+      "id": "D-14",
+      "summary": "AC-034's last-admin case is exercised through a stale role cache",
+      "reason": "a legitimate second admin makes the active count 2, so the rule can only fire in the race it protects against",
+      "impact": "guard verified, normal path unchanged",
+      "requires_product_owner_acknowledgement": true
+    },
+    {
+      "id": "D-15",
+      "summary": "Testcontainers needs DOCKER_API_VERSION=1.44 on this host",
+      "reason": "the sandbox Docker daemon rejects API versions below 1.40 while the bundled docker-java defaults to 1.32",
+      "impact": "environment-only; documented for reproducing the checks",
+      "requires_product_owner_acknowledgement": false
+    }
+  ],
+  "self_review_fixes": [
+    "grant/revoke responses returned the roles read before the write; the account is reloaded after the change"
+  ]
+}

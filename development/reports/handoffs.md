@@ -107,3 +107,44 @@ working port publishing, PostgreSQL 16 (Testcontainers). Checks executed for rea
 Reviewer verdict: **pass** with seven minor findings (R-01…R-07) and no blocker/major findings. Three
 deviations need Product Owner acknowledgement (D-01 test naming, D-02 coverage gate deferred to FEAT-003,
 D-03 no 415 code in the frozen catalogue). The review is same-session, not independent.
+
+## FEAT-002 delivered — frontend shell (2026-12-11)
+
+| # | Stage | From → To | Inputs | Outputs | Result |
+|---|---|---|---|---|---|
+| H-011 | Coder + reviewer (same-session role passes) | FEAT-001 → FEAT-002 | `specifications/features/FEAT-002.md` | 46 frontend files (`frontend/`), `infra/nginx.conf` runtime upstream resolution, `development/reports/FEAT-002/*`, updated `development/native-progress.json` | pass: lint, typecheck, 13 tests, build, image build, deploy smoke |
+
+Environment: Node 24.22.3, npm 12, Vite 6.4.6, React 19, Vitest 3.2.7, MSW 2, axe-core 4.10.
+
+Deviations requiring acknowledgement: D-04 (tests use a memory router because react-router's data router
+builds `Request` objects that jsdom's AbortSignal cannot satisfy), D-05 (axe colour-contrast disabled in
+jsdom), D-06 (responsive widths simulated), D-07 (login form wired ahead of FEAT-003).
+
+Review: pass, no blocker/major, five minor findings (R-08…R-12); R-08 (nginx refusing to start when the
+backend host is unresolvable) was found and fixed during the review. Review remains same-session.
+
+`development/development-state.json` is still untouched; native progress now records FEAT-001 and FEAT-002
+as done.
+
+## FEAT-003 delivered — identity (2026-12-11)
+
+| # | Stage | From → To | Inputs | Outputs | Result |
+|---|---|---|---|---|---|
+| H-012 | Coder + reviewer (same-session role passes) | FEAT-002 → FEAT-003 | `specifications/features/FEAT-003.md`, `contracts/api-v1.md` §3 | `identity/{domain,application,infrastructure,api}`, `V002__identity.sql`, 10 backend tests, 4 frontend auth tests | pass with carryover: 31 backend tests, 17 frontend tests, static clean |
+
+Implementation: Argon2id hashes, HS256 access tokens (15 min), rotating refresh families with reuse
+detection, lockout after five failures, identical password-reset acknowledgements, consent evidence,
+contact sharing opt-in with audit rows.
+
+Deviations D-08…D-11 need acknowledgement; AC-028's public listing projection carries to FEAT-006.
+Review: same-session, pass with carryover, six minor findings (R-13…R-18).
+
+## FEAT-004 delivered — RBAC and role administration (2026-12-11)
+
+| # | Stage | From → To | Inputs | Outputs | Result |
+|---|---|---|---|---|---|
+| H-013 | Coder + reviewer (same-session role passes) | FEAT-003 → FEAT-004 | `specifications/features/FEAT-004.md`, `contracts/api-v1.md` §4 | `access/{application,infrastructure,api}`, `V003__access_control.sql`, 6 backend tests, 2 frontend tests | pass: full verify 37 tests, 19 frontend tests, static clean |
+
+Roles are resolved per request from the database with a 60 s cache invalidated on write, so a grant takes
+effect without a new login. Grants and revocations are audited once and are idempotent; self-changes and
+last-admin demotions are refused. Deviations D-12…D-15 need acknowledgement (D-15 is environment-only).

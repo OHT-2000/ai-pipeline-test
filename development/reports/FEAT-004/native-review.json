@@ -1,0 +1,50 @@
+{
+  "feature_id": "FEAT-004",
+  "phase": "review",
+  "reviewer": "qa-reviewer role pass \u2014 same session as the coder (NOT independent)",
+  "reviewed_at": "2026-12-11T11:55:03Z",
+  "verdict": "pass_with_carryover",
+  "blocker_findings": [],
+  "major_findings": [],
+  "minor_findings": [
+    {
+      "id": "R-19",
+      "summary": "AC-031 verified through an admin-gated endpoint until FEAT-010 adds a moderator one (D-12)",
+      "status": "open"
+    },
+    {
+      "id": "R-20",
+      "summary": "Role cache is in-memory per instance; a second instance would lag up to 60 s",
+      "status": "open"
+    },
+    {
+      "id": "R-21",
+      "summary": "Bootstrap admin requires an existing account and a restart; no CLI command yet",
+      "status": "open"
+    },
+    {
+      "id": "R-22",
+      "summary": "Suspend/restore is FEAT-010; a suspended user keeps their role rows",
+      "status": "open"
+    }
+  ],
+  "verified_acceptance_criteria": [
+    "AC-030",
+    "AC-031",
+    "AC-032",
+    "AC-033",
+    "AC-034",
+    "AC-035"
+  ],
+  "spec_compliance": {
+    "no_frozen_file_edited": true,
+    "no_acceptance_criterion_weakened": true,
+    "server_side_role_checks_only": true,
+    "audit_rows_immutable": true
+  },
+  "residual_risks": [
+    "review is not independent",
+    "single-instance role cache"
+  ],
+  "recommendation": "accept FEAT-004; next is FEAT-005 (listings)"
+}
