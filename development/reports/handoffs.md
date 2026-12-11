@@ -107,3 +107,21 @@ working port publishing, PostgreSQL 16 (Testcontainers). Checks executed for rea
 Reviewer verdict: **pass** with seven minor findings (R-01…R-07) and no blocker/major findings. Three
 deviations need Product Owner acknowledgement (D-01 test naming, D-02 coverage gate deferred to FEAT-003,
 D-03 no 415 code in the frozen catalogue). The review is same-session, not independent.
+
+## FEAT-002 delivered — frontend shell (2026-12-11)
+
+| # | Stage | From → To | Inputs | Outputs | Result |
+|---|---|---|---|---|---|
+| H-011 | Coder + reviewer (same-session role passes) | FEAT-001 → FEAT-002 | `specifications/features/FEAT-002.md` | 46 frontend files (`frontend/`), `infra/nginx.conf` runtime upstream resolution, `development/reports/FEAT-002/*`, updated `development/native-progress.json` | pass: lint, typecheck, 13 tests, build, image build, deploy smoke |
+
+Environment: Node 24.22.3, npm 12, Vite 6.4.6, React 19, Vitest 3.2.7, MSW 2, axe-core 4.10.
+
+Deviations requiring acknowledgement: D-04 (tests use a memory router because react-router's data router
+builds `Request` objects that jsdom's AbortSignal cannot satisfy), D-05 (axe colour-contrast disabled in
+jsdom), D-06 (responsive widths simulated), D-07 (login form wired ahead of FEAT-003).
+
+Review: pass, no blocker/major, five minor findings (R-08…R-12); R-08 (nginx refusing to start when the
+backend host is unresolvable) was found and fixed during the review. Review remains same-session.
+
+`development/development-state.json` is still untouched; native progress now records FEAT-001 and FEAT-002
+as done.
