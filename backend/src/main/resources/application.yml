@@ -1,5 +1,11 @@
 app:
   version: ${APP_VERSION:dev}
+  storage:
+    endpoint: ${STORAGE_ENDPOINT:}
+    region: ${STORAGE_REGION:eu-central-1}
+    bucket: ${STORAGE_BUCKET:marketplace-media}
+    access-key: ${STORAGE_ACCESS_KEY:local}
+    secret-key: ${STORAGE_SECRET_KEY:localsecret}
   jwt:
     secret: ${JWT_SECRET:local-development-secret-change-me-32-bytes}
     issuer: marketplace
