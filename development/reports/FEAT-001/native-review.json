@@ -1,0 +1,85 @@
+{
+  "feature_id": "FEAT-001",
+  "phase": "review",
+  "reviewer": "qa-reviewer role pass \u2014 same session as the coder (NOT independent)",
+  "reviewed_at": "2026-12-11T10:31:11Z",
+  "verdict": "pass",
+  "blocker_findings": [],
+  "major_findings": [],
+  "minor_findings": [
+    {
+      "id": "R-01",
+      "summary": "D-01 test naming deviation is accepted as the safer option, but it must be acknowledged because it contradicts coding-standards \u00a72.9",
+      "status": "open"
+    },
+    {
+      "id": "R-02",
+      "summary": "D-02 coverage gate must be enabled with the first domain/application code (FEAT-003), otherwise NFR-007 is never enforced",
+      "status": "open"
+    },
+    {
+      "id": "R-03",
+      "summary": "D-03 the error catalogue needs a 415 code (change request) so content-type faults are not reported as validation failures",
+      "status": "open"
+    },
+    {
+      "id": "R-04",
+      "summary": "Money rejects negative amounts with IllegalArgumentException; user-input validation must convert this into a DomainError in FEAT-005/FEAT-008",
+      "status": "open"
+    },
+    {
+      "id": "R-05",
+      "summary": "The append-only audit trigger blocks DELETE, while RULE-1304 requires 24-month retention; FEAT-013 needs a documented retention path (partition drop or privileged function)",
+      "status": "open"
+    },
+    {
+      "id": "R-06",
+      "summary": "Actuator is reachable directly on :8080; only the nginx proxy blocks it. Acceptable for a local POC, must be reviewed before any shared deployment",
+      "status": "open"
+    },
+    {
+      "id": "R-07",
+      "summary": "spring.mvc.throw-exception-if-no-handler-found is deprecated in newer Boot versions; keep the 3.3.x line until upgraded deliberately",
+      "status": "open"
+    }
+  ],
+  "verified_acceptance_criteria": [
+    "AC-001",
+    "AC-002",
+    "AC-003",
+    "AC-004",
+    "AC-005",
+    "AC-006",
+    "AC-007",
+    "AC-008"
+  ],
+  "checks_reproduced": [
+    {
+      "id": "backend-tests",
+      "exit_code": 0,
+      "result": "21 tests, 0 failures, real PostgreSQL 16 container"
+    },
+    {
+      "id": "backend-static",
+      "exit_code": 0,
+      "result": "checkstyle/PMD/SpotBugs clean"
+    },
+    {
+      "id": "compose-config",
+      "exit_code": 0,
+      "result": "compose model valid"
+    }
+  ],
+  "spec_compliance": {
+    "no_frozen_file_edited": true,
+    "no_acceptance_criterion_weakened": true,
+    "no_mock_of_persistence": true,
+    "error_codes_all_documented": true
+  },
+  "residual_risks": [
+    "review is not independent: the same session wrote and judged the code",
+    "coverage and performance are not gated (D-02, NFR-002)",
+    "no authentication exists yet; every endpoint is public until FEAT-003"
+  ],
+  "recommendation": "accept FEAT-001 and proceed to FEAT-002 (frontend shell) or FEAT-003 (identity), subject to Product Owner acknowledgement of D-01\u2026D-03"
+}

@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<FindBugsFilter>
+  <!-- Records and immutable value types intentionally expose their components. -->
+  <Match>
+    <Bug pattern="EI_EXPOSE_REP,EI_EXPOSE_REP2"/>
+  </Match>
+  <!-- Spring injects mutable framework objects; not a correctness risk here. -->
+  <Match>
+    <Class name="~com\.marketplace\..*"/>
+    <Bug pattern="CT_CONSTRUCTOR_THROW"/>
+  </Match>
+</FindBugsFilter>

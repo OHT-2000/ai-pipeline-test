@@ -1,0 +1,31 @@
+{
+  "baseline_id": "baseline-1",
+  "package_revision": "r3",
+  "approved_at": "2026-12-11",
+  "approved_by": "Product Owner (approval received in conversation; name not provided)",
+  "recorded_by": "Software PM (OpenHands agent, same-session role passes)",
+  "baseline_sha256": "a680950a1cbaa8f65634946f633bf0d8cae10ea884d550cc515cc0da887583f0",
+  "state_initialised_at": "2026-12-11T09:42:48.292344+00:00",
+  "frozen_inputs": [
+    "development/development-plan.json",
+    "AGENTS.md",
+    "specifications/**"
+  ],
+  "feature_count": 13,
+  "acceptance_criteria": 100,
+  "checks": 33,
+  "decisions": [
+    "Q-001 seller chooses auction or fixed price",
+    "Q-002 anonymous browse and view only",
+    "Q-003 deterministic simulated capture, ledger, fee 0, no refunds",
+    "Q-004 post-moderation",
+    "Q-005 30-day grace, 6-year financial, 90-day logs, 24-month audit",
+    "Q-006 seller-consented contact sharing (RULE-906)",
+    "Q-007 email + password only",
+    "Q-008 banner CRUD, 3 slots, scheduling, aggregates, no identifiers",
+    "Q-009 local development POC",
+    "NFR-002 accepted as non-gated design target"
+  ],
+  "implementation_started": false,
+  "note": "Any edit to a frozen input changes the fingerprint and stops the runner. Use a change request and a new baseline id."
+}
