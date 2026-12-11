@@ -31,9 +31,11 @@ public class CatalogAssembler {
     }
 
     public ListingCard card(ListingRow row) {
+        Money high = money(row.currentHighMinor(), row.auctionCurrency());
+        boolean reserveMet = reserveMet(row.currentHighMinor(), row.auctionReserveMinor());
         return new ListingCard(row.id(), row.title(), url(row.primaryImageKey()), row.saleMode(),
-                money(row.priceAmountMinor(), row.priceCurrency()), null, 0, row.auctionEndsAt(),
-                remaining(row.auctionEndsAt()), false, seller(row),
+                money(row.priceAmountMinor(), row.priceCurrency()), high, row.bidCount(), row.auctionEndsAt(),
+                remaining(row.auctionEndsAt()), reserveMet, seller(row),
                 new CategorySummary(row.categorySlug(), row.categoryName()));
     }
 
@@ -44,7 +46,18 @@ public class CatalogAssembler {
     }
 
     public AuctionSummary auction(ListingRow row) {
-        return new AuctionSummary(null, 0, row.auctionEndsAt(), remaining(row.auctionEndsAt()), false);
+        Long minimumNext = null;
+        if (row.auctionStartMinor() != null) {
+            long increment = row.auctionIncrementMinor() == null ? 100L : row.auctionIncrementMinor();
+            minimumNext = row.currentHighMinor() == null
+                    ? row.auctionStartMinor()
+                    : row.currentHighMinor() + increment;
+        }
+        return new AuctionSummary(money(row.currentHighMinor(), row.auctionCurrency()), row.bidCount(),
+                row.auctionEndsAt(), remaining(row.auctionEndsAt()),
+                reserveMet(row.currentHighMinor(), row.auctionReserveMinor()),
+                money(row.auctionBuyNowMinor(), row.auctionCurrency()),
+                money(minimumNext, row.auctionCurrency()));
     }
 
     /** RULE-902/RULE-906: contact only when the seller consented and the account is active. */
@@ -74,6 +87,10 @@ public class CatalogAssembler {
 
     private String url(String objectKey) {
         return objectKey == null ? null : storage.presignGet(objectKey, URL_TTL);
+    }
+
+    private static boolean reserveMet(Long highMinor, Long reserveMinor) {
+        return highMinor != null && (reserveMinor == null || highMinor >= reserveMinor);
     }
 
     private static Money money(Long amount, String currency) {

@@ -22,15 +22,18 @@ public class JdbcCatalogRepository implements CatalogRepository {
     private static final String SELECT = """
             select l.id, l.title, l.description, l.condition, l.sale_mode, l.status,
                    l.price_amount_minor, l.price_currency, l.auction_start_minor, l.auction_reserve_minor,
-                   l.auction_buy_now_minor, l.auction_currency, l.auction_ends_at, l.published_at,
+                   l.auction_buy_now_minor, l.auction_increment_minor, l.auction_currency, l.auction_ends_at, l.published_at,
                    c.slug, c.name,
                    u.id as seller_id, u.display_name, u.city, u.email, u.phone_e164,
                    u.contact_sharing_enabled, u.status as seller_status,
                    (select m.object_key from listing_image li join media_upload m on m.id = li.media_id
-                     where li.listing_id = l.id and li.is_primary limit 1) as primary_key
+                     where li.listing_id = l.id and li.is_primary limit 1) as primary_key,
+                   coalesce(a.bid_count, 0) as bid_count,
+                   (select b.amount_minor from bid b where b.id = a.current_high_bid_id) as current_high_minor
             from listing l
             join category c on c.id = l.category_id
             join app_user u on u.id = l.seller_id
+            left join auction a on a.listing_id = l.id
             """;
 
     private final JdbcTemplate jdbc;
@@ -120,12 +123,14 @@ public class JdbcCatalogRepository implements CatalogRepository {
                 rs.getString("condition"), rs.getString("sale_mode"), rs.getString("status"),
                 (Long) rs.getObject("price_amount_minor"), rs.getString("price_currency"),
                 (Long) rs.getObject("auction_start_minor"), (Long) rs.getObject("auction_reserve_minor"),
-                (Long) rs.getObject("auction_buy_now_minor"), rs.getString("auction_currency"),
+                (Long) rs.getObject("auction_buy_now_minor"), (Long) rs.getObject("auction_increment_minor"),
+                rs.getString("auction_currency"),
                 ends == null ? null : ends.toInstant(), published == null ? null : published.toInstant(),
                 rs.getString("slug"), rs.getString("name"), rs.getObject("seller_id", UUID.class),
                 rs.getString("display_name"), rs.getString("city"), rs.getString("email"),
                 rs.getString("phone_e164"), rs.getBoolean("contact_sharing_enabled"),
-                rs.getString("seller_status"), rs.getString("primary_key"));
+                rs.getString("seller_status"), rs.getString("primary_key"), rs.getInt("bid_count"),
+                (Long) rs.getObject("current_high_minor"));
     }
 
     static Instant now() {

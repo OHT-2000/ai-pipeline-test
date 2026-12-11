@@ -12,6 +12,7 @@ export interface ProblemDocument {
   instance?: string;
   code?: string;
   errors?: FieldViolation[];
+  meta?: Record<string, unknown>;
 }
 
 export const GENERIC_ERROR_MESSAGE = 'Something went wrong. Please try again.';
@@ -49,6 +50,7 @@ export class ApiError extends Error {
   readonly status: number;
   readonly violations: FieldViolation[];
   readonly correlationId: string | null;
+  readonly meta: Record<string, unknown>;
 
   constructor(params: {
     code: string;
@@ -56,6 +58,7 @@ export class ApiError extends Error {
     message: string;
     violations?: FieldViolation[];
     correlationId?: string | null;
+    meta?: Record<string, unknown>;
   }) {
     super(params.message);
     this.name = 'ApiError';
@@ -63,6 +66,7 @@ export class ApiError extends Error {
     this.status = params.status;
     this.violations = params.violations ?? [];
     this.correlationId = params.correlationId ?? null;
+    this.meta = params.meta ?? {};
   }
 
   get userMessage(): string {
@@ -82,6 +86,7 @@ export function toApiError(status: number, body: unknown, correlationId: string 
       message: body.detail ?? body.title ?? GENERIC_ERROR_MESSAGE,
       violations: body.errors ?? [],
       correlationId: correlationId ?? body.instance ?? null,
+      meta: body.meta ?? {},
     });
   }
   return new ApiError({

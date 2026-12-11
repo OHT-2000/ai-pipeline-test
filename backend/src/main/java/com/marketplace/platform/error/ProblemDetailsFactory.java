@@ -16,6 +16,9 @@ public class ProblemDetailsFactory {
         problem.setInstance(URI.create(instance));
         problem.setProperty("code", error.code());
         problem.setProperty("errors", error.violations());
+        if (!error.meta().isEmpty()) {
+            problem.setProperty("meta", error.meta());
+        }
         return problem;
     }
 

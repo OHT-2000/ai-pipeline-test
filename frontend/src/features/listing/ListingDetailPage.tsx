@@ -1,8 +1,11 @@
 import { useQuery } from '@tanstack/react-query';
 import { Link, useParams } from 'react-router-dom';
-import { useApi } from '../../app/providers';
+import { useApi, useSession } from '../../app/providers';
 import { ErrorPanel } from '../../components/errorPanel';
 import { PageShell } from '../../components/pageShell';
+import { BidHistory } from '../bidding/BidHistory';
+import { BidPanel } from '../bidding/BidPanel';
+import { BuyNowButton } from '../bidding/BuyNowButton';
 import { formatRemaining } from '../catalog/ListingCard';
 import type { CatalogListing } from '../catalog/ListingCard';
 import { formatMoney } from '../../lib/money';
@@ -25,6 +28,8 @@ interface ListingDetailView extends Omit<CatalogListing, 'seller'> {
     endsAt: string | null;
     timeRemainingSeconds: number;
     reserveMet: boolean;
+    buyNowPrice: Money | null;
+    minimumNextBid: Money | null;
   } | null;
   canBid: boolean;
   canBuyNow: boolean;
@@ -34,6 +39,7 @@ interface ListingDetailView extends Omit<CatalogListing, 'seller'> {
 export function ListingDetailPage() {
   const { id } = useParams<{ id: string }>();
   const api = useApi();
+  const { session } = useSession();
   const listing = useQuery({
     queryKey: ['listing', id],
     queryFn: () => api.get<ListingDetailView>(`/api/v1/catalog/listings/${id}`),
@@ -103,16 +109,31 @@ export function ListingDetailPage() {
         )}
       </section>
 
+      {item.saleMode === 'AUCTION' ? <BidHistory listingId={item.id} /> : null}
+
       {!ended ? (
         <div className="listing-detail__actions">
           {item.saleMode === 'AUCTION' ? (
-            <button type="button" disabled={!item.canBid}>
-              {item.canBid ? 'Place a bid' : 'Log in to bid'}
-            </button>
+            item.canBid ? (
+              <BidPanel
+                listingId={item.id}
+                minimumNext={item.auction?.minimumNextBid ?? null}
+                currency="EUR"
+                onPlaced={() => void listing.refetch()}
+              />
+            ) : session ? (
+              <p>You cannot bid on your own auction.</p>
+            ) : (
+              <Link to="/login">Log in to bid</Link>
+            )
           ) : null}
-          {item.canBuyNow ? (
-            <button type="button">Buy now</button>
-          ) : item.saleMode === 'FIXED_PRICE' ? (
+          {item.canBuyNow && item.auction?.buyNowPrice ? (
+            <BuyNowButton
+              listingId={item.id}
+              price={item.auction.buyNowPrice}
+              onPurchased={() => void listing.refetch()}
+            />
+          ) : item.saleMode === 'FIXED_PRICE' && !session ? (
             <Link to="/login">Log in to buy</Link>
           ) : null}
         </div>
