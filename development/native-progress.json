@@ -2,7 +2,7 @@
   "mode": "native-checkpoint",
   "baseline_id": "baseline-1",
   "baseline_sha256": "a680950a1cbaa8f65634946f633bf0d8cae10ea884d550cc515cc0da887583f0",
-  "updated_at": "2026-12-11T13:49:28Z",
+  "updated_at": "2026-12-11T14:04:18Z",
   "runner_state": "untouched \u2014 development-state.json still reports every feature as pending",
   "reconciliation_required": true,
   "features": {
@@ -184,10 +184,22 @@
         {
           "id": "backend-regression",
           "exit_code": 0
+        },
+        {
+          "id": "frontend-tests",
+          "exit_code": 0
+        },
+        {
+          "id": "frontend-lint",
+          "exit_code": 0
+        },
+        {
+          "id": "frontend-typecheck",
+          "exit_code": 0
         }
       ],
       "review_verdict": "not_reviewed",
-      "outstanding": "bidding UI (D-26); bid-specific rate limiting (D-25); independent review"
+      "outstanding": "bid-specific rate limiting (D-25); independent review"
     },
     "FEAT-008": {
       "status": "pending"

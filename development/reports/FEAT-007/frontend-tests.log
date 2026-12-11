@@ -1,0 +1,24 @@
+npm notice run marketplace-frontend@0.1.0 test
+npm notice run vitest --run
+
+ RUN  v3.2.7 /workspace/project/ai-pipeline-test/frontend
+
+ ✓ src/app/__tests__/accessibility.test.tsx (4 tests) 371ms
+ ✓ src/features/selling/__tests__/selling.test.tsx (3 tests) 734ms
+   ✓ FEAT-005 seller workspace > AC-040 creates a draft and shows it in the workspace  591ms
+ ✓ src/features/auth/__tests__/authFlow.test.tsx (4 tests) 960ms
+   ✓ FEAT-003 authentication flows > AC-020 registers a new account and signs the visitor in  550ms
+ ✓ src/features/admin-users/__tests__/userList.test.tsx (2 tests) 437ms
+   ✓ FEAT-004 role administration UI > AC-031 grants a role and shows the new role without a reload  339ms
+ ✓ src/features/catalog/__tests__/catalog.test.tsx (3 tests) 355ms
+ ✓ src/app/__tests__/tokenRefresh.test.tsx (3 tests) 325ms
+ ✓ src/app/__tests__/apiErrors.test.tsx (2 tests) 153ms
+ ✓ src/features/bidding/__tests__/bidding.test.tsx (4 tests) 480ms
+ ✓ src/app/__tests__/header.test.tsx (3 tests) 177ms
+ ✓ src/app/__tests__/notFound.test.tsx (1 test) 86ms
+
+ Test Files  10 passed (10)
+      Tests  29 passed (29)
+   Start at  13:55:52
+   Duration  5.53s (transform 338ms, setup 2.39s, collect 2.09s, tests 4.08s, environment 4.15s, prepare 765ms)
+

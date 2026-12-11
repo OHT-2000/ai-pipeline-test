@@ -5,8 +5,8 @@
   "phase": "coder",
   "mode": "native",
   "agent": "coding-agent role pass \u2014 same session (no independent coder adapter configured)",
-  "completed_at": "2026-12-11T13:49:28Z",
-  "scope": "auction bidding engine, buy-now, automatic close and idempotency (backend)",
+  "completed_at": "2026-12-11T14:04:18Z",
+  "scope": "auction bidding engine, buy-now, automatic close, idempotency and the bidding UI",
   "checks": [
     {
       "id": "backend-tests",
@@ -47,6 +47,45 @@
       "exit_code": 0,
       "summary": "all earlier feature tests still pass in the same run",
       "evidence": "development/reports/FEAT-007/backend-verify.log"
+    },
+    {
+      "id": "frontend-tests",
+      "argv": [
+        "npm",
+        "--prefix",
+        "frontend",
+        "run",
+        "test",
+        "--",
+        "--run"
+      ],
+      "exit_code": 0,
+      "summary": "29 tests, 4 for the bidding UI",
+      "evidence": "development/reports/FEAT-007/frontend-tests.log"
+    },
+    {
+      "id": "frontend-lint",
+      "argv": [
+        "npm",
+        "--prefix",
+        "frontend",
+        "run",
+        "lint"
+      ],
+      "exit_code": 0,
+      "summary": "no lint errors",
+      "evidence": "development/reports/FEAT-007/frontend-lint.log"
+    },
+    {
+      "id": "frontend-typecheck",
+      "argv": [
+        "npx",
+        "tsc",
+        "--noEmit"
+      ],
+      "exit_code": 0,
+      "summary": "no type errors",
+      "evidence": "development/reports/FEAT-007/frontend-typecheck.log"
     }
   ],
   "acceptance_criteria": {
@@ -100,13 +139,6 @@
       "requires_product_owner_acknowledgement": true
     },
     {
-      "id": "D-26",
-      "summary": "No bidding UI yet",
-      "reason": "session budget",
-      "impact": "the detail page still offers a login prompt rather than a bid form",
-      "requires_product_owner_acknowledgement": true
-    },
-    {
       "id": "D-27",
       "summary": "marketplace_order is created here as the OrderPort implementation",
       "reason": "AC-076 and AC-078 require an order to exist",
@@ -124,10 +156,22 @@
   "notes": [
     "AC-075 runs two threads against the real PostgreSQL container and asserts one accepted bid and one MARKETPLACE_BID_OUTBID",
     "idempotency replay compares JSON semantically because the platform stores the body as jsonb",
-    "the platform already owned scheduled_job_run and idempotency_key, so V006 reuses both"
+    "the platform already owned scheduled_job_run and idempotency_key, so V006 reuses both",
+    "D-26 closed: a logged-in bidder can bid and buy now from the detail page; the bid form sends an Idempotency-Key and surfaces the server minimum on refusal"
   ],
   "self_review_fixes": [
     "ArchUnit rejected a catalog/trading package cycle; the catalog now computes reserve state locally",
-    "SpotBugs rejected unboxing-then-reboxing in the outbid metadata"
+    "SpotBugs rejected unboxing-then-reboxing in the outbid metadata",
+    "a fixed-price listing returned 500 because the new minimumNextBid built Money with a null currency; it is now null when there is no auction"
+  ],
+  "resolved_deviations": [
+    {
+      "id": "D-26",
+      "summary": "bidding UI delivered",
+      "resolution": "BidPanel, BuyNowButton and BidHistory are wired into the listing detail page; the detail view now exposes buyNowPrice and minimumNextBid",
+      "verified_by": [
+        "bidding.test.tsx"
+      ]
+    }
   ]
 }

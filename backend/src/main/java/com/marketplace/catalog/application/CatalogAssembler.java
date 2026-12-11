@@ -46,9 +46,18 @@ public class CatalogAssembler {
     }
 
     public AuctionSummary auction(ListingRow row) {
+        Long minimumNext = null;
+        if (row.auctionStartMinor() != null) {
+            long increment = row.auctionIncrementMinor() == null ? 100L : row.auctionIncrementMinor();
+            minimumNext = row.currentHighMinor() == null
+                    ? row.auctionStartMinor()
+                    : row.currentHighMinor() + increment;
+        }
         return new AuctionSummary(money(row.currentHighMinor(), row.auctionCurrency()), row.bidCount(),
                 row.auctionEndsAt(), remaining(row.auctionEndsAt()),
-                reserveMet(row.currentHighMinor(), row.auctionReserveMinor()));
+                reserveMet(row.currentHighMinor(), row.auctionReserveMinor()),
+                money(row.auctionBuyNowMinor(), row.auctionCurrency()),
+                money(minimumNext, row.auctionCurrency()));
     }
 
     /** RULE-902/RULE-906: contact only when the seller consented and the account is active. */

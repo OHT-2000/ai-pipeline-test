@@ -11,7 +11,7 @@ export interface ApiClientOptions {
 
 export interface ApiClient {
   get<T>(path: string): Promise<T>;
-  post<T>(path: string, body?: unknown): Promise<T>;
+  post<T>(path: string, body?: unknown, headers?: Record<string, string>): Promise<T>;
   patch<T>(path: string, body?: unknown): Promise<T>;
   put<T>(path: string, body?: unknown): Promise<T>;
   delete<T>(path: string): Promise<T>;
@@ -38,10 +38,12 @@ export function createApiClient(options: ApiClientOptions): ApiClient {
     return refreshInFlight;
   }
 
-  async function send(method: Method, path: string, body: unknown, correlationId: string): Promise<Response> {
+  async function send(method: Method, path: string, body: unknown, correlationId: string,
+                      extraHeaders: Record<string, string> = {}): Promise<Response> {
     const headers: Record<string, string> = {
       Accept: 'application/json, application/problem+json',
       [CORRELATION_HEADER]: correlationId,
+      ...extraHeaders,
     };
     const token = options.getToken();
     if (token) {
@@ -58,9 +60,10 @@ export function createApiClient(options: ApiClientOptions): ApiClient {
     });
   }
 
-  async function request<T>(method: Method, path: string, body?: unknown): Promise<T> {
+  async function request<T>(method: Method, path: string, body?: unknown,
+                            headers?: Record<string, string>): Promise<T> {
     const correlationId = newCorrelationId();
-    let response = await send(method, path, body, correlationId);
+    let response = await send(method, path, body, correlationId, headers);
 
     if (response.status === 401) {
       const refreshed = await refreshOnce();
@@ -68,7 +71,7 @@ export function createApiClient(options: ApiClientOptions): ApiClient {
         options.onUnauthenticated();
         throw await errorFrom(response, correlationId);
       }
-      response = await send(method, path, body, correlationId);
+      response = await send(method, path, body, correlationId, headers);
       if (response.status === 401) {
         options.onUnauthenticated();
         throw await errorFrom(response, correlationId);
@@ -94,7 +97,8 @@ export function createApiClient(options: ApiClientOptions): ApiClient {
 
   return {
     get: <T>(path: string) => request<T>('GET', path),
-    post: <T>(path: string, body?: unknown) => request<T>('POST', path, body),
+    post: <T>(path: string, body?: unknown, headers?: Record<string, string>) =>
+      request<T>('POST', path, body, headers),
     patch: <T>(path: string, body?: unknown) => request<T>('PATCH', path, body),
 
     put: <T>(path: string, body?: unknown) => request<T>('PUT', path, body),
