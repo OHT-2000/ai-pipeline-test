@@ -1,0 +1,417 @@
+nohup: ignoring input
+[INFO] Scanning for projects...
+[WARNING] 
+[WARNING] Some problems were encountered while building the effective model for com.marketplace:marketplace-backend:jar:0.1.0-SNAPSHOT
+[WARNING] 'dependencies.dependency.(groupId:artifactId:type:classifier)' must be unique: software.amazon.awssdk:s3:jar -> duplicate declaration of version 2.28.16 @ line 114, column 13
+[WARNING] 'dependencies.dependency.(groupId:artifactId:type:classifier)' must be unique: software.amazon.awssdk:url-connection-client:jar -> duplicate declaration of version 2.28.16 @ line 114, column 132
+[WARNING] 
+[WARNING] It is highly recommended to fix these problems because they threaten the stability of your build.
+[WARNING] 
+[WARNING] For this reason, future Maven versions might no longer support building such malformed projects.
+[WARNING] 
+[INFO] 
+[INFO] ----------------< com.marketplace:marketplace-backend >-----------------
+[INFO] Building marketplace-backend 0.1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ marketplace-backend ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 4 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ marketplace-backend ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 140 source files with javac [debug parameters release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ marketplace-backend ---
+[INFO] skip non existing resourceDirectory /workspace/project/ai-pipeline-test/backend/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ marketplace-backend ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 13 source files with javac [debug parameters release 21] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ marketplace-backend ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.marketplace.platform.ErrorCatalogueTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.074 s -- in com.marketplace.platform.ErrorCatalogueTest
+[INFO] Running com.marketplace.platform.MoneySerializationTest
+12:23:13.047 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.marketplace.platform.MoneySerializationTest]: MoneySerializationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+12:23:13.176 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.marketplace.MarketplaceApplication for test class com.marketplace.platform.MoneySerializationTest
+12:23:13.271 [main] INFO org.testcontainers.images.PullPolicy -- Image pull policy will be performed by: DefaultPullPolicy()
+12:23:13.273 [main] INFO org.testcontainers.utility.ImageNameSubstitutor -- Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+12:23:13.399 [main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Loaded org.testcontainers.dockerclient.UnixSocketClientProviderStrategy from ~/.testcontainers.properties, will try it first
+12:23:13.650 [main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Found Docker environment with local Unix socket (unix:///var/run/docker.sock)
+12:23:13.651 [main] INFO org.testcontainers.DockerClientFactory -- Docker host IP address is localhost
+12:23:13.667 [main] INFO org.testcontainers.DockerClientFactory -- Connected to docker: 
+  Server Version: 29.10.1
+  API Version: 1.57
+  Operating System: Debian GNU/Linux 13 (trixie)
+  Total Memory: 15990 MB
+12:23:13.670 [main] WARN org.testcontainers.utility.ResourceReaper -- 
+********************************************************************************
+Ryuk has been disabled. This can cause unexpected behavior in your environment.
+********************************************************************************
+12:23:13.672 [main] INFO org.testcontainers.DockerClientFactory -- Checking the system...
+12:23:13.673 [main] INFO org.testcontainers.DockerClientFactory -- ✔︎ Docker server version should be at least 1.6.0
+12:23:13.686 [main] INFO tc.postgres:16-alpine -- Creating container for image: postgres:16-alpine
+12:23:13.689 [main] INFO org.testcontainers.utility.RegistryAuthLocator -- Failure when attempting to lookup auth config. Please ignore if you don't have images in an authenticated registry. Details: (dockerImageName: postgres:16-alpine, configFile: /home/openhands/.docker/config.json, configEnv: DOCKER_AUTH_CONFIG). Falling back to docker-java default behaviour. Exception message: Status 404: No config supplied. Checked in order: /home/openhands/.docker/config.json (file not found), DOCKER_AUTH_CONFIG (not set)
+12:23:14.611 [main] INFO tc.postgres:16-alpine -- Container postgres:16-alpine is starting: 0cd93986b9af3427b810e500034e5d5e4fc620aa63e5c81473eed8dfa9d4fc6c
+12:23:16.334 [main] INFO tc.postgres:16-alpine -- Container postgres:16-alpine started in PT2.648325135S
+12:23:16.335 [main] INFO tc.postgres:16-alpine -- Container is started (JDBC URL: jdbc:postgresql://localhost:32778/test?loggerLevel=OFF)
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-11T12:23:16.583Z INFO  [] c.m.platform.MoneySerializationTest - Starting MoneySerializationTest using Java 21.0.13.1 with PID 11061 (started by openhands in /workspace/project/ai-pipeline-test/backend)
+2026-12-11T12:23:16.584Z INFO  [] c.m.platform.MoneySerializationTest - No active profile set, falling back to 1 default profile: "default"
+2026-12-11T12:23:17.402Z INFO  [] o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-11T12:23:17.426Z INFO  [] o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 19 ms. Found 0 JPA repository interfaces.
+2026-12-11T12:23:17.985Z INFO  [] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-12-11T12:23:18.128Z INFO  [] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@61246109
+2026-12-11T12:23:18.129Z INFO  [] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-12-11T12:23:18.150Z INFO  [] org.flywaydb.core.FlywayExecutor - Database: jdbc:postgresql://localhost:32778/test (PostgreSQL 16.16)
+2026-12-11T12:23:18.176Z INFO  [] o.f.c.i.s.JdbcTableSchemaHistory - Schema history table "public"."flyway_schema_history" does not exist yet
+2026-12-11T12:23:18.178Z INFO  [] o.f.core.internal.command.DbValidate - Successfully validated 4 migrations (execution time 00:00.012s)
+2026-12-11T12:23:18.192Z INFO  [] o.f.c.i.s.JdbcTableSchemaHistory - Creating Schema History table "public"."flyway_schema_history" ...
+2026-12-11T12:23:18.259Z INFO  [] o.f.core.internal.command.DbMigrate - Current version of schema "public": << Empty Schema >>
+2026-12-11T12:23:18.271Z INFO  [] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "001 - platform foundation"
+2026-12-11T12:23:18.350Z INFO  [] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "002 - identity"
+2026-12-11T12:23:18.407Z INFO  [] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "003 - access control"
+2026-12-11T12:23:18.422Z INFO  [] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "004 - selling"
+2026-12-11T12:23:18.470Z INFO  [] o.f.core.internal.command.DbMigrate - Successfully applied 4 migrations to schema "public", now at version v004 (execution time 00:00.149s)
+2026-12-11T12:23:18.560Z INFO  [] o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-11T12:23:18.595Z INFO  [] org.hibernate.Version - HHH000412: Hibernate ORM core version 6.5.3.Final
+2026-12-11T12:23:18.618Z INFO  [] o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+2026-12-11T12:23:18.838Z INFO  [] o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-11T12:23:19.147Z INFO  [] o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-11T12:23:19.151Z INFO  [] o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-11T12:23:20.748Z INFO  [] o.s.b.a.e.web.EndpointLinksResolver - Exposing 2 endpoints beneath base path '/actuator'
+2026-12-11T12:23:20.824Z INFO  [] c.m.platform.MoneySerializationTest - Started MoneySerializationTest in 4.469 seconds (process running for 8.541)
+WARNING: A Java agent has been loaded dynamically (/home/openhands/.m2/repository/net/bytebuddy/byte-buddy-agent/1.14.19/byte-buddy-agent-1.14.19.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 8.883 s -- in com.marketplace.platform.MoneySerializationTest
+[INFO] Running com.marketplace.platform.FlywayMigrationTest
+2026-12-11T12:23:21.862Z INFO  [] tc.postgres:16-alpine - Creating container for image: postgres:16-alpine
+2026-12-11T12:23:23.008Z INFO  [] tc.postgres:16-alpine - Container postgres:16-alpine is starting: 2b867489410b2c526d6eeb0b939042eaee26f03a1cb1cec714827c894f43ddea
+2026-12-11T12:23:26.206Z INFO  [] tc.postgres:16-alpine - Container postgres:16-alpine started in PT4.344538021S
+2026-12-11T12:23:26.207Z INFO  [] tc.postgres:16-alpine - Container is started (JDBC URL: jdbc:postgresql://localhost:32779/test?loggerLevel=OFF)
+2026-12-11T12:23:26.302Z INFO  [] org.flywaydb.core.FlywayExecutor - Database: jdbc:postgresql://localhost:32779/test (PostgreSQL 16.16)
+2026-12-11T12:23:26.312Z INFO  [] o.f.c.i.s.JdbcTableSchemaHistory - Schema history table "public"."flyway_schema_history" does not exist yet
+2026-12-11T12:23:26.313Z INFO  [] o.f.core.internal.command.DbValidate - Successfully validated 4 migrations (execution time 00:00.005s)
+2026-12-11T12:23:26.321Z INFO  [] o.f.c.i.s.JdbcTableSchemaHistory - Creating Schema History table "public"."flyway_schema_history" ...
+2026-12-11T12:23:26.341Z INFO  [] o.f.core.internal.command.DbMigrate - Current version of schema "public": << Empty Schema >>
+2026-12-11T12:23:26.344Z INFO  [] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "001 - platform foundation"
+2026-12-11T12:23:26.399Z INFO  [] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "002 - identity"
+2026-12-11T12:23:26.445Z INFO  [] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "003 - access control"
+2026-12-11T12:23:26.456Z INFO  [] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "004 - selling"
+2026-12-11T12:23:26.615Z INFO  [] o.f.core.internal.command.DbMigrate - Successfully applied 4 migrations to schema "public", now at version v004 (execution time 00:00.241s)
+2026-12-11T12:23:26.632Z INFO  [] org.flywaydb.core.FlywayExecutor - Database: jdbc:postgresql://localhost:32779/test (PostgreSQL 16.16)
+2026-12-11T12:23:26.703Z INFO  [] org.flywaydb.core.FlywayExecutor - Database: jdbc:postgresql://localhost:32779/test (PostgreSQL 16.16)
+2026-12-11T12:23:26.716Z INFO  [] o.f.core.internal.command.DbValidate - Successfully validated 4 migrations (execution time 00:00.007s)
+2026-12-11T12:23:26.728Z INFO  [] o.f.core.internal.command.DbMigrate - Current version of schema "public": 004
+2026-12-11T12:23:26.729Z INFO  [] o.f.core.internal.command.DbMigrate - Schema "public" is up to date. No migration necessary.
+2026-12-11T12:23:26.746Z INFO  [] org.flywaydb.core.FlywayExecutor - Database: jdbc:postgresql://localhost:32779/test (PostgreSQL 16.16)
+2026-12-11T12:23:26.789Z INFO  [] org.flywaydb.core.FlywayExecutor - Database: jdbc:postgresql://localhost:32779/test (PostgreSQL 16.16)
+2026-12-11T12:23:26.802Z INFO  [] o.f.core.internal.command.DbValidate - Successfully validated 4 migrations (execution time 00:00.007s)
+2026-12-11T12:23:26.815Z INFO  [] o.f.core.internal.command.DbMigrate - Current version of schema "public": 004
+2026-12-11T12:23:26.815Z INFO  [] o.f.core.internal.command.DbMigrate - Schema "public" is up to date. No migration necessary.
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.028 s -- in com.marketplace.platform.FlywayMigrationTest
+[INFO] Running com.marketplace.platform.ArchitectureTest
+2026-12-11T12:23:27.901Z INFO  [] c.tngtech.archunit.core.PluginLoader - Detected Java version 21.0.13.1
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.350 s -- in com.marketplace.platform.ArchitectureTest
+[INFO] Running com.marketplace.platform.HealthControllerTest
+2026-12-11T12:23:30.261Z INFO  [] o.s.mock.web.MockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-11T12:23:30.261Z INFO  [] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-11T12:23:30.262Z INFO  [] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms
+2026-12-11T12:23:30.343Z INFO  [] o.s.mock.web.MockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-11T12:23:30.343Z INFO  [] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-11T12:23:30.343Z INFO  [] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms
+2026-12-11T12:23:30.344Z WARN  [corr-12660ed7-d999-46f4-8337-6c3b3bdc6ffa] c.m.platform.health.HealthController - Database probe failed: connection refused
+2026-12-11T12:23:30.359Z INFO  [] o.s.mock.web.MockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-11T12:23:30.359Z INFO  [] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-11T12:23:30.359Z INFO  [] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.126 s -- in com.marketplace.platform.HealthControllerTest
+[INFO] Running com.marketplace.platform.HealthEndpointTest
+2026-12-11T12:23:30.368Z INFO  [] o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.marketplace.platform.HealthEndpointTest]: HealthEndpointTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-11T12:23:30.376Z INFO  [] o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.marketplace.MarketplaceApplication for test class com.marketplace.platform.HealthEndpointTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-11T12:23:30.399Z INFO  [] c.m.platform.HealthEndpointTest - Starting HealthEndpointTest using Java 21.0.13.1 with PID 11061 (started by openhands in /workspace/project/ai-pipeline-test/backend)
+2026-12-11T12:23:30.399Z INFO  [] c.m.platform.HealthEndpointTest - No active profile set, falling back to 1 default profile: "default"
+2026-12-11T12:23:30.593Z INFO  [] o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-11T12:23:30.600Z INFO  [] o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 6 ms. Found 0 JPA repository interfaces.
+2026-12-11T12:23:30.689Z INFO  [] com.zaxxer.hikari.HikariDataSource - HikariPool-2 - Starting...
+2026-12-11T12:23:30.703Z INFO  [] com.zaxxer.hikari.pool.HikariPool - HikariPool-2 - Added connection org.postgresql.jdbc.PgConnection@f6bac43
+2026-12-11T12:23:30.703Z INFO  [] com.zaxxer.hikari.HikariDataSource - HikariPool-2 - Start completed.
+2026-12-11T12:23:30.705Z INFO  [] org.flywaydb.core.FlywayExecutor - Database: jdbc:postgresql://localhost:32778/test (PostgreSQL 16.16)
+2026-12-11T12:23:30.720Z INFO  [] o.f.core.internal.command.DbValidate - Successfully validated 4 migrations (execution time 00:00.009s)
+2026-12-11T12:23:30.737Z INFO  [] o.f.core.internal.command.DbMigrate - Current version of schema "public": 004
+2026-12-11T12:23:30.737Z INFO  [] o.f.core.internal.command.DbMigrate - Schema "public" is up to date. No migration necessary.
+2026-12-11T12:23:30.760Z INFO  [] o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-11T12:23:30.762Z INFO  [] o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+2026-12-11T12:23:30.771Z INFO  [] o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-11T12:23:30.814Z INFO  [] o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-11T12:23:30.814Z INFO  [] o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-11T12:23:31.324Z INFO  [] o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-11T12:23:31.324Z INFO  [] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-11T12:23:31.329Z INFO  [] o.s.b.a.e.web.EndpointLinksResolver - Exposing 2 endpoints beneath base path '/actuator'
+2026-12-11T12:23:31.338Z INFO  [] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 14 ms
+2026-12-11T12:23:31.358Z INFO  [] c.m.platform.HealthEndpointTest - Started HealthEndpointTest in 0.978 seconds (process running for 19.076)
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.072 s -- in com.marketplace.platform.HealthEndpointTest
+[INFO] Running com.marketplace.platform.ContractDocumentationTest
+2026-12-11T12:23:31.442Z INFO  [] o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.marketplace.platform.ContractDocumentationTest]: ContractDocumentationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-11T12:23:31.448Z INFO  [] o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.marketplace.MarketplaceApplication for test class com.marketplace.platform.ContractDocumentationTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.019 s -- in com.marketplace.platform.ContractDocumentationTest
+[INFO] Running com.marketplace.platform.ResultAndErrorContractTest
+2026-12-11T12:23:31.469Z INFO  [] o.s.mock.web.MockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-11T12:23:31.470Z INFO  [] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-11T12:23:31.470Z INFO  [] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms
+2026-12-11T12:23:31.525Z INFO  [] o.s.mock.web.MockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-11T12:23:31.526Z INFO  [] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-11T12:23:31.526Z INFO  [] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms
+2026-12-11T12:23:31.542Z INFO  [] o.s.mock.web.MockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-11T12:23:31.543Z INFO  [] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-11T12:23:31.543Z INFO  [] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms
+2026-12-11T12:23:31.544Z ERROR [ab13a52b-24e3-4431-acf2-e425bb275519] c.m.p.error.GlobalExceptionHandler - Unhandled exception [correlationId=ab13a52b-24e3-4431-acf2-e425bb275519]
+java.lang.IllegalStateException: secret detail that must never reach the client
+	at com.marketplace.platform.ResultAndErrorContractTest$ProbeController.boom(ResultAndErrorContractTest.java:131)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:255)
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:188)
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:118)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:926)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:831)
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:903)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:564)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
+	at org.springframework.test.web.servlet.TestDispatcherServlet.service(TestDispatcherServlet.java:72)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.springframework.mock.web.MockFilterChain$ServletFilterProxy.doFilter(MockFilterChain.java:165)
+	at org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:132)
+	at com.marketplace.platform.web.CorrelationIdFilter.doFilterInternal(CorrelationIdFilter.java:39)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:132)
+	at org.springframework.test.web.servlet.MockMvc.perform(MockMvc.java:201)
+	at com.marketplace.platform.ResultAndErrorContractTest.unhandledException_returnsInternalErrorWithoutInternals(ResultAndErrorContractTest.java:90)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:728)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:156)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:147)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:86)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:103)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:93)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:92)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:86)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$7(TestMethodTestDescriptor.java:218)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:214)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:139)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:69)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:156)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:160)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:160)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:198)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:169)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:93)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:58)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:141)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:57)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:103)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:85)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47)
+	at org.apache.maven.surefire.junitplatform.LazyLauncher.execute(LazyLauncher.java:56)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:184)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:148)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:122)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+2026-12-11T12:23:31.556Z INFO  [] o.s.mock.web.MockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-11T12:23:31.556Z INFO  [] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-11T12:23:31.556Z INFO  [] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.099 s -- in com.marketplace.platform.ResultAndErrorContractTest
+[INFO] Running com.marketplace.selling.ListingRulesTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.013 s -- in com.marketplace.selling.ListingRulesTest
+[INFO] Running com.marketplace.access.RoleAdministrationTest
+2026-12-11T12:23:31.575Z INFO  [] o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.marketplace.access.RoleAdministrationTest]: RoleAdministrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-11T12:23:31.588Z INFO  [] o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.marketplace.MarketplaceApplication for test class com.marketplace.access.RoleAdministrationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-11T12:23:31.621Z INFO  [] c.m.access.RoleAdministrationTest - Starting RoleAdministrationTest using Java 21.0.13.1 with PID 11061 (started by openhands in /workspace/project/ai-pipeline-test/backend)
+2026-12-11T12:23:31.622Z INFO  [] c.m.access.RoleAdministrationTest - No active profile set, falling back to 1 default profile: "default"
+2026-12-11T12:23:31.810Z INFO  [] o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-11T12:23:31.816Z INFO  [] o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 6 ms. Found 0 JPA repository interfaces.
+2026-12-11T12:23:31.933Z INFO  [] com.zaxxer.hikari.HikariDataSource - HikariPool-3 - Starting...
+2026-12-11T12:23:31.953Z INFO  [] com.zaxxer.hikari.pool.HikariPool - HikariPool-3 - Added connection org.postgresql.jdbc.PgConnection@74ee7b57
+2026-12-11T12:23:31.953Z INFO  [] com.zaxxer.hikari.HikariDataSource - HikariPool-3 - Start completed.
+2026-12-11T12:23:31.955Z INFO  [] org.flywaydb.core.FlywayExecutor - Database: jdbc:postgresql://localhost:32778/test (PostgreSQL 16.16)
+2026-12-11T12:23:31.970Z INFO  [] o.f.core.internal.command.DbValidate - Successfully validated 4 migrations (execution time 00:00.008s)
+2026-12-11T12:23:31.985Z INFO  [] o.f.core.internal.command.DbMigrate - Current version of schema "public": 004
+2026-12-11T12:23:31.986Z INFO  [] o.f.core.internal.command.DbMigrate - Schema "public" is up to date. No migration necessary.
+2026-12-11T12:23:32.036Z INFO  [] o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-11T12:23:32.039Z INFO  [] o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+2026-12-11T12:23:32.045Z INFO  [] o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-11T12:23:32.071Z INFO  [] o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-11T12:23:32.071Z INFO  [] o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-11T12:23:32.421Z INFO  [] o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-11T12:23:32.421Z INFO  [] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-11T12:23:32.424Z INFO  [] o.s.b.a.e.web.EndpointLinksResolver - Exposing 2 endpoints beneath base path '/actuator'
+2026-12-11T12:23:32.429Z INFO  [] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 8 ms
+2026-12-11T12:23:32.441Z INFO  [] c.m.access.RoleAdministrationTest - Started RoleAdministrationTest in 0.846 seconds (process running for 20.158)
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.921 s -- in com.marketplace.access.RoleAdministrationTest
+[INFO] Running com.marketplace.identity.IdentityApiTest
+2026-12-11T12:23:33.509Z INFO  [] o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.marketplace.MarketplaceApplication for test class com.marketplace.identity.IdentityApiTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-11T12:23:33.528Z INFO  [] c.m.identity.IdentityApiTest - Starting IdentityApiTest using Java 21.0.13.1 with PID 11061 (started by openhands in /workspace/project/ai-pipeline-test/backend)
+2026-12-11T12:23:33.529Z INFO  [] c.m.identity.IdentityApiTest - No active profile set, falling back to 1 default profile: "default"
+2026-12-11T12:23:33.719Z INFO  [] o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-11T12:23:33.728Z INFO  [] o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 7 ms. Found 0 JPA repository interfaces.
+2026-12-11T12:23:33.838Z INFO  [] com.zaxxer.hikari.HikariDataSource - HikariPool-4 - Starting...
+2026-12-11T12:23:33.856Z INFO  [] com.zaxxer.hikari.pool.HikariPool - HikariPool-4 - Added connection org.postgresql.jdbc.PgConnection@b322f3a
+2026-12-11T12:23:33.856Z INFO  [] com.zaxxer.hikari.HikariDataSource - HikariPool-4 - Start completed.
+2026-12-11T12:23:33.858Z INFO  [] org.flywaydb.core.FlywayExecutor - Database: jdbc:postgresql://localhost:32778/test (PostgreSQL 16.16)
+2026-12-11T12:23:33.870Z INFO  [] o.f.core.internal.command.DbValidate - Successfully validated 4 migrations (execution time 00:00.006s)
+2026-12-11T12:23:33.885Z INFO  [] o.f.core.internal.command.DbMigrate - Current version of schema "public": 004
+2026-12-11T12:23:33.885Z INFO  [] o.f.core.internal.command.DbMigrate - Schema "public" is up to date. No migration necessary.
+2026-12-11T12:23:33.908Z INFO  [] o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-11T12:23:33.909Z INFO  [] o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+2026-12-11T12:23:33.915Z INFO  [] o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-11T12:23:33.932Z INFO  [] o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-11T12:23:33.932Z INFO  [] o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-11T12:23:34.322Z INFO  [] o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-11T12:23:34.322Z INFO  [] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-11T12:23:34.326Z INFO  [] o.s.b.a.e.web.EndpointLinksResolver - Exposing 2 endpoints beneath base path '/actuator'
+2026-12-11T12:23:34.334Z INFO  [] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 12 ms
+2026-12-11T12:23:34.353Z INFO  [] c.m.identity.IdentityApiTest - Started IdentityApiTest in 0.841 seconds (process running for 22.07)
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.904 s -- in com.marketplace.identity.IdentityApiTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 43, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ marketplace-backend ---
+[INFO] Building jar: /workspace/project/ai-pipeline-test/backend/target/marketplace-backend-0.1.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- spring-boot:3.3.5:repackage (repackage) @ marketplace-backend ---
+[INFO] Replacing main artifact /workspace/project/ai-pipeline-test/backend/target/marketplace-backend-0.1.0-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to /workspace/project/ai-pipeline-test/backend/target/marketplace-backend-0.1.0-SNAPSHOT.jar.original
+[INFO] 
+[INFO] --- checkstyle:3.3.1:check (checkstyle-check) @ marketplace-backend ---
+[INFO] Starting audit...
+Audit done.
+[INFO] You have 0 Checkstyle violations.
+[INFO] 
+[INFO] >>> pmd:3.22.0:check (pmd-check) > :pmd @ marketplace-backend >>>
+[INFO] 
+[INFO] --- pmd:3.22.0:pmd (pmd) @ marketplace-backend ---
+[WARNING] Unable to locate Source XRef to link to - DISABLED
+[WARNING] Unable to locate Source XRef to link to - DISABLED
+[INFO] PMD version: 7.0.0
+[INFO] Rendering content with org.apache.maven.skins:maven-default-skin:jar:1.3 skin.
+[INFO] 
+[INFO] <<< pmd:3.22.0:check (pmd-check) < :pmd @ marketplace-backend <<<
+[INFO] 
+[INFO] 
+[INFO] --- pmd:3.22.0:check (pmd-check) @ marketplace-backend ---
+[INFO] PMD version: 7.0.0
+[INFO] 
+[INFO] 
+[INFO] >>> spotbugs:4.8.6.4:check (spotbugs-check) > :spotbugs @ marketplace-backend >>>
+[INFO] 
+[INFO] --- spotbugs:4.8.6.4:spotbugs (spotbugs) @ marketplace-backend ---
+[INFO] Fork Value is true
+[INFO] Done SpotBugs Analysis....
+[INFO] 
+[INFO] <<< spotbugs:4.8.6.4:check (spotbugs-check) < :spotbugs @ marketplace-backend <<<
+[INFO] 
+[INFO] 
+[INFO] --- spotbugs:4.8.6.4:check (spotbugs-check) @ marketplace-backend ---
+[INFO] BugInstance size is 0
+[INFO] Error size is 0
+[INFO] No errors/warnings found
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  39.444 s
+[INFO] Finished at: 2026-12-11T12:23:47Z
+[INFO] ------------------------------------------------------------------------

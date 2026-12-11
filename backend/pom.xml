@@ -101,7 +101,17 @@
       <version>${archunit.version}</version>
       <scope>test</scope>
     </dependency>
-  </dependencies>
+          <dependency>
+            <groupId>software.amazon.awssdk</groupId>
+            <artifactId>s3</artifactId>
+            <version>2.28.16</version>
+        </dependency>
+        <dependency>
+            <groupId>software.amazon.awssdk</groupId>
+            <artifactId>url-connection-client</artifactId>
+            <version>2.28.16</version>
+        </dependency>
+<dependency><groupId>software.amazon.awssdk</groupId><artifactId>s3</artifactId><version>2.28.16</version></dependency><dependency><groupId>software.amazon.awssdk</groupId><artifactId>url-connection-client</artifactId><version>2.28.16</version></dependency></dependencies>
 
   <build>
     <plugins>
