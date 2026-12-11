@@ -5,8 +5,8 @@
   "phase": "coder",
   "mode": "native-checkpoint",
   "agent": "coding-agent role pass \u2014 same session (no independent coder adapter configured)",
-  "completed_at": "2026-12-11T12:41:15Z",
-  "scope": "backend only; the seller editor UI and its tests are not written yet",
+  "completed_at": "2026-12-11T12:44:49Z",
+  "scope": "backend and seller workspace UI",
   "checks": [
     {
       "id": "backend-tests",
@@ -34,17 +34,58 @@
       "exit_code": 0,
       "summary": "Checkstyle 0, PMD 0, SpotBugs 0",
       "evidence": "development/reports/FEAT-005/backend-verify.log"
+    },
+    {
+      "id": "frontend-tests",
+      "argv": [
+        "npm",
+        "--prefix",
+        "frontend",
+        "run",
+        "test",
+        "--",
+        "--run"
+      ],
+      "exit_code": 0,
+      "summary": "22 tests in 8 files, including 3 seller workspace tests",
+      "evidence": "development/reports/FEAT-005/frontend-tests.log"
+    },
+    {
+      "id": "frontend-lint",
+      "argv": [
+        "npm",
+        "--prefix",
+        "frontend",
+        "run",
+        "lint"
+      ],
+      "exit_code": 0,
+      "summary": "no findings",
+      "evidence": "development/reports/FEAT-005/frontend-lint.log"
+    },
+    {
+      "id": "frontend-typecheck",
+      "argv": [
+        "npx",
+        "tsc",
+        "--noEmit"
+      ],
+      "exit_code": 0,
+      "summary": "clean",
+      "evidence": "development/reports/FEAT-005/frontend-typecheck.log"
     }
   ],
   "acceptance_criteria": {
     "AC-040": [
-      "ListingApiTest.createDraftIsPrivate"
+      "ListingApiTest.createDraftIsPrivate",
+      "selling.test.tsx > AC-040 creates a draft and shows it in the workspace"
     ],
     "AC-041": [
       "ListingApiTest.publishWithImageMakesActive"
     ],
     "AC-042": [
-      "ListingApiTest.publishWithoutImageIsRejected"
+      "ListingApiTest.publishWithoutImageIsRejected",
+      "selling.test.tsx > AC-042 explains why a listing without an image cannot be published"
     ],
     "AC-043": [
       "ListingApiTest.nonOwnerIsRefused"
@@ -58,7 +99,8 @@
       "ListingRulesTest.auctionWindowIsBounded"
     ],
     "AC-046": [
-      "ListingApiTest.archiveEndsTheListing"
+      "ListingApiTest.archiveEndsTheListing",
+      "selling.test.tsx > AC-046 archives a live listing and shows the new status"
     ],
     "AC-047": [
       "ListingApiTest.uploadsAreValidated",
@@ -89,15 +131,16 @@
       "requires_product_owner_acknowledgement": true
     },
     {
-      "id": "D-18",
-      "summary": "FEAT-005 frontend (seller editor) is not implemented",
+      "id": "D-19",
+      "summary": "The seller workspace covers create, publish, archive and delete but not image upload or in-place editing",
       "reason": "session budget",
-      "impact": "the frontend-tests check in the FEAT-005 gate cannot pass yet",
+      "impact": "AC-047 and AC-048 have no UI path yet; both are covered by API tests",
       "requires_product_owner_acknowledgement": true
     }
   ],
   "self_review_fixes": [
     "unused import and unused local caught by Checkstyle and PMD",
-    "AC-047 asserted a global media count and was corrected to a before/after delta"
+    "AC-047 asserted a global media count and was corrected to a before/after delta",
+    "the page surfaced the problem title instead of the code-based message; it now uses messageForCode"
   ]
 }
