@@ -22,6 +22,11 @@ public record DomainError(String code, String message, List<FieldViolation> viol
         return new DomainError(ErrorCodes.VALIDATION_FAILED.code(), message, violations);
     }
 
+    /** 422 with the unmet prerequisites listed in {@code errors[]} (RULE-504). */
+    public static DomainError unprocessable(ErrorCodes error, String message, List<FieldViolation> violations) {
+        return new DomainError(error.code(), message, violations);
+    }
+
     public HttpStatus status() {
         return ErrorCodes.byCode(code).map(ErrorCodes::status).orElse(HttpStatus.INTERNAL_SERVER_ERROR);
     }
