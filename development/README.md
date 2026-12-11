@@ -31,8 +31,9 @@ with the same four tools). No check has been executed in this conversation.
 
 ## Current progress
 
-- `FEAT-001` delivered in **native checkpoint mode**: 21 tests green, static analysis clean, compose valid.
-  Evidence in `development/reports/FEAT-001/`; native state in `development/native-progress.json`.
+- `FEAT-001` delivered in **native checkpoint mode**: 21 backend tests green, static analysis clean, compose valid.
+- `FEAT-002` delivered: 13 frontend tests green, lint/typecheck/build clean, image builds, deep-link smoke passes.
+- Evidence in `development/reports/FEAT-00{1,2}/`; native state in `development/native-progress.json`.
 - `development/development-state.json` is still runner-owned and untouched (all features `pending`), because
   no coder/reviewer command adapter is configured. Do not hand-edit it; reconcile deliberately.
 
