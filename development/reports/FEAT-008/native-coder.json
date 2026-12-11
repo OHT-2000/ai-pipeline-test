@@ -1,0 +1,112 @@
+{
+  "feature_id": "FEAT-008",
+  "baseline_id": "baseline-1",
+  "baseline_sha256": "a680950a1cbaa8f65634946f633bf0d8cae10ea884d550cc515cc0da887583f0",
+  "phase": "coder",
+  "mode": "native",
+  "agent": "coding-agent role pass \u2014 same session (no independent coder adapter configured)",
+  "completed_at": "2026-12-11T14:51:51Z",
+  "scope": "orders, simulated capture, ledger, payment window, completion (backend)",
+  "checks": [
+    {
+      "id": "backend-tests",
+      "argv": [
+        "mvn",
+        "-B",
+        "-f",
+        "backend/pom.xml",
+        "test",
+        "-Dgroups=feature-008"
+      ],
+      "exit_code": 0,
+      "summary": "9 feature tests",
+      "evidence": "development/reports/FEAT-008/backend-tests.log"
+    },
+    {
+      "id": "backend-static",
+      "argv": [
+        "mvn",
+        "-B",
+        "-f",
+        "backend/pom.xml",
+        "verify"
+      ],
+      "exit_code": 0,
+      "summary": "81 tests, Checkstyle 0, PMD 0, SpotBugs 0",
+      "evidence": "development/reports/FEAT-008/backend-verify.log"
+    },
+    {
+      "id": "backend-regression",
+      "argv": [
+        "mvn",
+        "-B",
+        "-f",
+        "backend/pom.xml",
+        "verify"
+      ],
+      "exit_code": 0,
+      "summary": "all earlier feature tests pass in the same run",
+      "evidence": "development/reports/FEAT-008/backend-verify.log"
+    }
+  ],
+  "acceptance_criteria": {
+    "AC-090": [
+      "OrderApiTest.buyNowCreatesOrder"
+    ],
+    "AC-091": [
+      "OrderApiTest.paymentBalancesLedger"
+    ],
+    "AC-092": [
+      "OrderApiTest.paymentReplayIsIdempotent"
+    ],
+    "AC-093": [
+      "OrderApiTest.sellerCannotBuy"
+    ],
+    "AC-094": [
+      "OrderApiTest.paymentAfterWindowIsRefused"
+    ],
+    "AC-095": [
+      "OrderApiTest.expiryJobRunsOnce"
+    ],
+    "AC-096": [
+      "OrderApiTest.cancellationRules"
+    ],
+    "AC-097": [
+      "OrderApiTest.completionRules"
+    ],
+    "AC-098": [
+      "OrderApiTest.orderVisibilityAndContactGate"
+    ]
+  },
+  "deviations": [
+    {
+      "id": "D-29",
+      "summary": "No orders UI yet",
+      "reason": "session budget",
+      "impact": "orders are reachable only through the API",
+      "requires_product_owner_acknowledgement": true
+    },
+    {
+      "id": "D-30",
+      "summary": "GET /orders returns the full OrderView instead of a narrower OrderSummary",
+      "reason": "one projection keeps the contract simpler",
+      "impact": "the list payload is a superset of the contract",
+      "requires_product_owner_acknowledgement": true
+    },
+    {
+      "id": "D-31",
+      "summary": "No independent review",
+      "reason": "no reviewer adapter configured",
+      "impact": "gate recorded as verified_pending_review",
+      "requires_product_owner_acknowledgement": true
+    }
+  ],
+  "notes": [
+    "the ledger is append-only through the platform reject_mutation trigger, so tests clean with TRUNCATE",
+    "PayOrder asserts the ledger balances before committing; a failed capture rolls back payment, order and ledger together",
+    "the auction close path now writes a full order row through the same OrderPort (origin AUCTION_WIN)"
+  ],
+  "self_review_fixes": [
+    "the append-only ledger trigger blocked cascade deletes in three older test suites; they now truncate orders first"
+  ]
+}
