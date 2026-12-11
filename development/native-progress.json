@@ -2,7 +2,7 @@
   "mode": "native-checkpoint",
   "baseline_id": "baseline-1",
   "baseline_sha256": "a680950a1cbaa8f65634946f633bf0d8cae10ea884d550cc515cc0da887583f0",
-  "updated_at": "2026-12-11T14:04:18Z",
+  "updated_at": "2026-12-11T14:23:16Z",
   "runner_state": "untouched \u2014 development-state.json still reports every feature as pending",
   "reconciliation_required": true,
   "features": {
@@ -199,7 +199,7 @@
         }
       ],
       "review_verdict": "not_reviewed",
-      "outstanding": "bid-specific rate limiting (D-25); independent review"
+      "outstanding": "independent review"
     },
     "FEAT-008": {
       "status": "pending"

@@ -10,6 +10,7 @@ import com.marketplace.platform.error.Result;
 import com.marketplace.platform.error.ResultResponses;
 import com.marketplace.platform.money.Money;
 import com.marketplace.trading.application.BidAccepted;
+import com.marketplace.trading.application.BidRateLimiter;
 import com.marketplace.trading.application.BuyNow;
 import com.marketplace.trading.application.PlaceBid;
 import com.marketplace.trading.application.SaleCompleted;
@@ -39,14 +40,16 @@ public class TradingController {
 
     private final PlaceBid placeBid;
     private final BuyNow buyNow;
+    private final BidRateLimiter rateLimiter;
     private final IdempotencyStore idempotency;
     private final ResultResponses responses;
     private final ObjectMapper json;
 
-    public TradingController(PlaceBid placeBid, BuyNow buyNow, IdempotencyStore idempotency,
-                             ResultResponses responses, ObjectMapper json) {
+    public TradingController(PlaceBid placeBid, BuyNow buyNow, BidRateLimiter rateLimiter,
+                             IdempotencyStore idempotency, ResultResponses responses, ObjectMapper json) {
         this.placeBid = placeBid;
         this.buyNow = buyNow;
+        this.rateLimiter = rateLimiter;
         this.idempotency = idempotency;
         this.responses = responses;
         this.json = json;
@@ -63,6 +66,13 @@ public class TradingController {
         Optional<ResponseEntity<Object>> replay = replay(caller, endpoint, key, payload, request);
         if (replay.isPresent()) {
             return replay.get();
+        }
+        if (!rateLimiter.tryAcquire(caller.id())) {
+            return ResponseEntity.status(429)
+                    .header("Retry-After", String.valueOf(rateLimiter.retryAfterSeconds()))
+                    .contentType(MediaType.APPLICATION_PROBLEM_JSON)
+                    .body(problemBody(DomainError.of(ErrorCodes.RATE_LIMITED,
+                            "Too many bids. Try again shortly"), request));
         }
         if (body.amount() == null) {
             return problem(DomainError.validation("The amount is required", java.util.List.of()), request);
@@ -131,6 +141,10 @@ public class TradingController {
 
     private ResponseEntity<Object> problem(DomainError error, HttpServletRequest request) {
         return responses.toResponse(Result.err(error), value -> ResponseEntity.ok(value), request);
+    }
+
+    private Object problemBody(DomainError error, HttpServletRequest request) {
+        return problem(error, request).getBody();
     }
 
     private static AuthenticatedUser caller(HttpServletRequest request) {

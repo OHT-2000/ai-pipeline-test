@@ -68,8 +68,8 @@ public class JdbcAuctionRepository implements AuctionRepository, BidHistoryPort 
 
     @Override
     public void outbidActiveBids(UUID listingId, UUID exceptBidId) {
-        jdbc.update("update bid set status = 'OUTBID' where listing_id = ? and status = 'ACTIVE' and id <> ?",
-                listingId, exceptBidId);
+        jdbc.update("update bid set status = 'OUTBID' where listing_id = ? and status = 'ACTIVE' "
+                + "and id is distinct from ?", listingId, exceptBidId);
     }
 
     @Override

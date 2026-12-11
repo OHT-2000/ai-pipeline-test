@@ -69,6 +69,9 @@ public class PlaceBid {
         }
         UUID bidId;
         try {
+            // The partial unique index allows a single ACTIVE bid, so the previous one steps down first;
+            // a failed insert rolls the whole transaction back and the previous bid stays ACTIVE.
+            auctions.outbidActiveBids(listingId, null);
             bidId = auctions.insertActiveBid(listingId, bidder.id(), amountMinor, currency);
         } catch (DuplicateKeyException race) {
             return Result.err(DomainError.withMeta(ErrorCodes.BID_OUTBID,
@@ -76,7 +79,6 @@ public class PlaceBid {
                     Map.of("currentHighAmountMinor",
                             auction.currentHighMinor() == null ? Long.valueOf(0) : auction.currentHighMinor())));
         }
-        auctions.outbidActiveBids(listingId, bidId);
         auctions.recordHighBid(listingId, bidId);
         long minimumNext = BidPolicy.minimumNextBid(amountMinor, auction.startPriceMinor(), auction.incrementMinor());
         return Result.ok(new BidAccepted(bidId, new Money(amountMinor, currency), "ACTIVE", clock.instant(),

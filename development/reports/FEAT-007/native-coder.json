@@ -5,7 +5,7 @@
   "phase": "coder",
   "mode": "native",
   "agent": "coding-agent role pass \u2014 same session (no independent coder adapter configured)",
-  "completed_at": "2026-12-11T14:04:18Z",
+  "completed_at": "2026-12-11T14:23:16Z",
   "scope": "auction bidding engine, buy-now, automatic close, idempotency and the bidding UI",
   "checks": [
     {
@@ -19,7 +19,7 @@
         "-Dgroups=feature-007"
       ],
       "exit_code": 0,
-      "summary": "11 feature tests; full verify 71 tests",
+      "summary": "12 feature tests including the rate limit",
       "evidence": "development/reports/FEAT-007/backend-tests.log"
     },
     {
@@ -32,7 +32,7 @@
         "verify"
       ],
       "exit_code": 0,
-      "summary": "Checkstyle 0, PMD 0, SpotBugs 0",
+      "summary": "72 tests, Checkstyle 0, PMD 0, SpotBugs 0",
       "evidence": "development/reports/FEAT-007/backend-verify.log"
     },
     {
@@ -45,7 +45,7 @@
         "verify"
       ],
       "exit_code": 0,
-      "summary": "all earlier feature tests still pass in the same run",
+      "summary": "all earlier feature tests pass in the same run",
       "evidence": "development/reports/FEAT-007/backend-verify.log"
     },
     {
@@ -121,6 +121,9 @@
     ],
     "AC-080": [
       "TradingApiTest.idempotencyKeyIsMandatory"
+    ],
+    "FR-710": [
+      "BidRateLimitTest.thirdBidInAMinuteIsLimited"
     ]
   },
   "deviations": [
@@ -129,13 +132,6 @@
       "summary": "The auction row is created from the listing terms on first bid or close instead of at publish",
       "reason": "keeps the selling module untouched",
       "impact": "publishing an auction does not create auction state until it is used",
-      "requires_product_owner_acknowledgement": true
-    },
-    {
-      "id": "D-25",
-      "summary": "No bid-specific rate limit bucket",
-      "reason": "the platform limiter already covers authenticated requests",
-      "impact": "FR-710 relies on the general limiter",
       "requires_product_owner_acknowledgement": true
     },
     {
@@ -157,12 +153,14 @@
     "AC-075 runs two threads against the real PostgreSQL container and asserts one accepted bid and one MARKETPLACE_BID_OUTBID",
     "idempotency replay compares JSON semantically because the platform stores the body as jsonb",
     "the platform already owned scheduled_job_run and idempotency_key, so V006 reuses both",
-    "D-26 closed: a logged-in bidder can bid and buy now from the detail page; the bid form sends an Idempotency-Key and surfaces the server minimum on refusal"
+    "D-26 closed: a logged-in bidder can bid and buy now from the detail page; the bid form sends an Idempotency-Key and surfaces the server minimum on refusal",
+    "D-25 closed: the bid limit is per authenticated user, and a replayed idempotency key does not consume a token"
   ],
   "self_review_fixes": [
     "ArchUnit rejected a catalog/trading package cycle; the catalog now computes reserve state locally",
     "SpotBugs rejected unboxing-then-reboxing in the outbid metadata",
-    "a fixed-price listing returned 500 because the new minimumNextBid built Money with a null currency; it is now null when there is no auction"
+    "a fixed-price listing returned 500 because the new minimumNextBid built Money with a null currency; it is now null when there is no auction",
+    "the new rate limit test exposed a real defect: a second accepted bid failed because the single-ACTIVE-bid index was violated before the previous bid was outbid; the previous bid now steps down first"
   ],
   "resolved_deviations": [
     {
@@ -171,6 +169,14 @@
       "resolution": "BidPanel, BuyNowButton and BidHistory are wired into the listing detail page; the detail view now exposes buyNowPrice and minimumNextBid",
       "verified_by": [
         "bidding.test.tsx"
+      ]
+    },
+    {
+      "id": "D-25",
+      "summary": "bid rate limiting delivered",
+      "resolution": "BidRateLimiter enforces RULE-106 at 30 bids/minute per user and answers 429 with Retry-After",
+      "verified_by": [
+        "BidRateLimitTest"
       ]
     }
   ]
