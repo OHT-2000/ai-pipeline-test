@@ -2,7 +2,7 @@
   "mode": "native-checkpoint",
   "baseline_id": "baseline-1",
   "baseline_sha256": "a680950a1cbaa8f65634946f633bf0d8cae10ea884d550cc515cc0da887583f0",
-  "updated_at": "2026-12-11T11:18:35Z",
+  "updated_at": "2026-12-11T11:55:03Z",
   "runner_state": "untouched \u2014 development-state.json still reports every feature as pending",
   "reconciliation_required": true,
   "features": {
@@ -98,7 +98,26 @@
       "carryover": "AC-028 public listing projection verified in FEAT-006"
     },
     "FEAT-004": {
-      "status": "pending"
+      "status": "done",
+      "completed_at": "2026-12-11T11:55:03Z",
+      "attempts": 1,
+      "coder_evidence": "development/reports/FEAT-004/native-coder.json",
+      "review_evidence": "development/reports/FEAT-004/native-review.json",
+      "checks": [
+        {
+          "id": "backend-tests",
+          "exit_code": 0
+        },
+        {
+          "id": "backend-static",
+          "exit_code": 0
+        },
+        {
+          "id": "frontend-tests",
+          "exit_code": 0
+        }
+      ],
+      "review_verdict": "pass_with_carryover"
     },
     "FEAT-005": {
       "status": "pending"

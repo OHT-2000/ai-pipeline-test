@@ -38,6 +38,24 @@ export const handlers = [
       consents: [{ type: 'CONTACT_SHARING', documentVersion: '1', grantedAt: '2026-01-01T00:00:00Z' }],
     });
   }),
+  http.get('/api/v1/admin/users', () =>
+    HttpResponse.json({
+      items: [
+        {
+          id: 'u-2',
+          email: 'target@example.com',
+          displayName: 'Target User',
+          roles: ['USER'],
+          status: 'ACTIVE',
+          createdAt: '2026-01-01T00:00:00Z',
+          lastLoginAt: null,
+        },
+      ],
+      page: 1,
+      size: 20,
+      totalItems: 1,
+    }),
+  ),
   http.post('/api/v1/auth/login', () =>
     HttpResponse.json({
       accessToken: 'login-access-token',

@@ -3,7 +3,7 @@ import { NotFoundPage } from '../components/notFoundPage';
 import { RequireAuth } from '../components/requireAuth';
 import { RequireRole } from '../components/requireRole';
 import { ProfilePage } from '../features/account/ProfilePage';
-import { AdminPage } from '../features/admin/AdminPage';
+import { UserListPage } from '../features/admin-users/UserListPage';
 import { LoginPage } from '../features/auth/LoginPage';
 import { ForgotPasswordPage } from '../features/auth/ForgotPasswordPage';
 import { RegisterPage } from '../features/auth/RegisterPage';
@@ -73,7 +73,7 @@ export const routes: RouteObject[] = [
         path: 'admin',
         element: (
           <RequireRole roles={['ADMIN']}>
-            <AdminPage />
+            <UserListPage />
           </RequireRole>
         ),
       },

@@ -138,3 +138,13 @@ contact sharing opt-in with audit rows.
 
 Deviations D-08…D-11 need acknowledgement; AC-028's public listing projection carries to FEAT-006.
 Review: same-session, pass with carryover, six minor findings (R-13…R-18).
+
+## FEAT-004 delivered — RBAC and role administration (2026-12-11)
+
+| # | Stage | From → To | Inputs | Outputs | Result |
+|---|---|---|---|---|---|
+| H-013 | Coder + reviewer (same-session role passes) | FEAT-003 → FEAT-004 | `specifications/features/FEAT-004.md`, `contracts/api-v1.md` §4 | `access/{application,infrastructure,api}`, `V003__access_control.sql`, 6 backend tests, 2 frontend tests | pass: full verify 37 tests, 19 frontend tests, static clean |
+
+Roles are resolved per request from the database with a 60 s cache invalidated on write, so a grant takes
+effect without a new login. Grants and revocations are audited once and are idempotent; self-changes and
+last-admin demotions are refused. Deviations D-12…D-15 need acknowledgement (D-15 is environment-only).

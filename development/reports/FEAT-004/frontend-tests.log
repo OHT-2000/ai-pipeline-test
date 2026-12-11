@@ -1,0 +1,19 @@
+npm notice run marketplace-frontend@0.1.0 test
+npm notice run vitest --run
+
+ RUN  v3.2.7 /workspace/project/ai-pipeline-test/frontend
+
+ ✓ src/app/__tests__/tokenRefresh.test.tsx (3 tests) 350ms
+ ✓ src/app/__tests__/accessibility.test.tsx (4 tests) 425ms
+ ✓ src/features/auth/__tests__/authFlow.test.tsx (4 tests) 885ms
+   ✓ FEAT-003 authentication flows > AC-020 registers a new account and signs the visitor in  505ms
+ ✓ src/app/__tests__/header.test.tsx (3 tests) 205ms
+ ✓ src/features/admin-users/__tests__/userList.test.tsx (2 tests) 345ms
+ ✓ src/app/__tests__/apiErrors.test.tsx (2 tests) 142ms
+ ✓ src/app/__tests__/notFound.test.tsx (1 test) 88ms
+
+ Test Files  7 passed (7)
+      Tests  19 passed (19)
+   Start at  11:54:59
+   Duration  3.75s (transform 278ms, setup 1.55s, collect 1.37s, tests 2.44s, environment 2.91s, prepare 535ms)
+

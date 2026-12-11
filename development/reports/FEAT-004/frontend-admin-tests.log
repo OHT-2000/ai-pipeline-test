@@ -1,0 +1,12 @@
+npm notice run marketplace-frontend@0.1.0 test
+npm notice run vitest --run src/features/admin-users
+
+ RUN  v3.2.7 /workspace/project/ai-pipeline-test/frontend
+
+ ✓ src/features/admin-users/__tests__/userList.test.tsx (2 tests) 232ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  11:53:00
+   Duration  2.17s (transform 165ms, setup 518ms, collect 342ms, tests 232ms, environment 804ms, prepare 89ms)
+

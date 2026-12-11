@@ -31,7 +31,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     public static final String PRINCIPAL_ATTRIBUTE = JwtAuthenticationFilter.class.getName() + ".principal";
 
     /** Paths that require a bearer token. Unknown paths fall through so they return 404, not 401 (AC-002). */
-    private static final List<String> PROTECTED_PREFIXES = List.of("/api/v1/me");
+    private static final List<String> PROTECTED_PREFIXES = List.of("/api/v1/me", "/api/v1/admin");
 
     private final AccessTokenParser tokenParser;
     private final ProblemDetailsFactory problemDetails;

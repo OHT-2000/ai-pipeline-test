@@ -21,6 +21,8 @@ public enum ErrorCodes {
     ACCOUNT_PENDING_DELETION("MARKETPLACE_ACCOUNT_PENDING_DELETION", HttpStatus.FORBIDDEN, "Account pending deletion"),
     EMAIL_TAKEN("MARKETPLACE_EMAIL_TAKEN", HttpStatus.CONFLICT, "Email already registered"),
     ACCOUNT_LOCKED("MARKETPLACE_ACCOUNT_LOCKED", HttpStatus.LOCKED, "Account locked"),
+    SELF_ROLE_CHANGE("MARKETPLACE_SELF_ROLE_CHANGE", HttpStatus.FORBIDDEN, "Self role change refused"),
+    LAST_ADMIN("MARKETPLACE_LAST_ADMIN", HttpStatus.CONFLICT, "Last administrator"),
     RATE_LIMITED("MARKETPLACE_RATE_LIMITED", HttpStatus.TOO_MANY_REQUESTS, "Rate limit exceeded"),
     NOT_FOUND("MARKETPLACE_NOT_FOUND", HttpStatus.NOT_FOUND, "Resource not found"),
     METHOD_NOT_ALLOWED("MARKETPLACE_METHOD_NOT_ALLOWED", HttpStatus.METHOD_NOT_ALLOWED, "Method not allowed"),
