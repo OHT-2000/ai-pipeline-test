@@ -23,6 +23,7 @@ public enum ErrorCodes {
     ACCOUNT_LOCKED("MARKETPLACE_ACCOUNT_LOCKED", HttpStatus.LOCKED, "Account locked"),
     SELF_ROLE_CHANGE("MARKETPLACE_SELF_ROLE_CHANGE", HttpStatus.FORBIDDEN, "Self role change refused"),
     LAST_ADMIN("MARKETPLACE_LAST_ADMIN", HttpStatus.CONFLICT, "Last administrator"),
+    INVALID_FILTER("MARKETPLACE_INVALID_FILTER", HttpStatus.BAD_REQUEST, "Invalid filter"),
     NOT_OWNER("MARKETPLACE_NOT_OWNER", HttpStatus.FORBIDDEN, "Not the resource owner"),
     MEDIA_NOT_FOUND("MARKETPLACE_MEDIA_NOT_FOUND", HttpStatus.NOT_FOUND, "Media not found"),
     INVALID_PRICE_TERMS("MARKETPLACE_INVALID_PRICE_TERMS", HttpStatus.BAD_REQUEST, "Invalid price terms"),

@@ -1,0 +1,145 @@
+{
+  "feature_id": "FEAT-006",
+  "baseline_id": "baseline-1",
+  "baseline_sha256": "a680950a1cbaa8f65634946f633bf0d8cae10ea884d550cc515cc0da887583f0",
+  "phase": "coder",
+  "mode": "native",
+  "agent": "coding-agent role pass \u2014 same session (no independent coder adapter configured)",
+  "completed_at": "2026-12-11T13:12:19Z",
+  "scope": "public catalog, search, filters and anonymous listing detail",
+  "checks": [
+    {
+      "id": "backend-tests",
+      "argv": [
+        "mvn",
+        "-B",
+        "-f",
+        "backend/pom.xml",
+        "test",
+        "-Dgroups=feature-006"
+      ],
+      "exit_code": 0,
+      "summary": "8 feature tests; full verify 60 tests",
+      "evidence": "development/reports/FEAT-006/backend-tests.log"
+    },
+    {
+      "id": "backend-static",
+      "argv": [
+        "mvn",
+        "-B",
+        "-f",
+        "backend/pom.xml",
+        "verify"
+      ],
+      "exit_code": 0,
+      "summary": "Checkstyle 0, PMD 0, SpotBugs 0",
+      "evidence": "development/reports/FEAT-006/backend-verify.log"
+    },
+    {
+      "id": "frontend-tests",
+      "argv": [
+        "npm",
+        "--prefix",
+        "frontend",
+        "run",
+        "test",
+        "--",
+        "--run"
+      ],
+      "exit_code": 0,
+      "summary": "25 tests in 9 files, including 3 catalog tests",
+      "evidence": "development/reports/FEAT-006/frontend-tests.log"
+    },
+    {
+      "id": "frontend-lint",
+      "argv": [
+        "npm",
+        "--prefix",
+        "frontend",
+        "run",
+        "lint"
+      ],
+      "exit_code": 0,
+      "summary": "no findings",
+      "evidence": "development/reports/FEAT-006/frontend-lint.log"
+    },
+    {
+      "id": "frontend-typecheck",
+      "argv": [
+        "npx",
+        "tsc",
+        "--noEmit"
+      ],
+      "exit_code": 0,
+      "summary": "clean",
+      "evidence": "development/reports/FEAT-006/frontend-typecheck.log"
+    }
+  ],
+  "acceptance_criteria": {
+    "AC-060": [
+      "CatalogApiTest.onlyActiveListingsAreListed"
+    ],
+    "AC-061": [
+      "CatalogApiTest.keywordSearchIsCaseInsensitive",
+      "catalog.test.tsx > AC-061 sends the keyword to the catalog and renders the match"
+    ],
+    "AC-062": [
+      "CatalogApiTest.filtersCombineAndValidate"
+    ],
+    "AC-063": [
+      "CatalogApiTest.paginationIsBounded"
+    ],
+    "AC-064": [
+      "CatalogApiTest.anonymousDetailHidesPersonalData",
+      "catalog.test.tsx > AC-064 hides contact details and offers login instead of actions"
+    ],
+    "AC-065": [
+      "CatalogApiTest.auctionDetailHidesReserve"
+    ],
+    "AC-066": [
+      "CatalogApiTest.soldListingIsReachableById",
+      "catalog.test.tsx > AC-066 shows a sold listing with its final price"
+    ],
+    "AC-067": [
+      "CatalogApiTest.contactFollowsSharingConsent"
+    ]
+  },
+  "partial_acceptance_criteria": {
+    "AC-065": "reserveMet and the zero countdown are verified, and the reserve amount is proven absent; currentHighBid and bidCount stay empty because bidding arrives in FEAT-007."
+  },
+  "deviations": [
+    {
+      "id": "D-20",
+      "summary": "Bid count and current high bid are always 0 and null",
+      "reason": "no bid table exists until FEAT-007",
+      "impact": "AC-065 verifies the reserve and countdown rules only",
+      "requires_product_owner_acknowledgement": true
+    },
+    {
+      "id": "D-21",
+      "summary": "Keyword search uses case-insensitive substring matching, not tsvector ranking",
+      "reason": "RULE-604 and AC-061 specify substring semantics; the generated search_vector and GIN index are in place for FEAT-006 ranking work",
+      "impact": "no relevance ordering yet; sort options are honoured",
+      "requires_product_owner_acknowledgement": true
+    },
+    {
+      "id": "D-22",
+      "summary": "size above 100 is capped rather than rejected",
+      "reason": "AC-063 allows either",
+      "impact": "clients see size=100 in the response",
+      "requires_product_owner_acknowledgement": false
+    },
+    {
+      "id": "D-23",
+      "summary": "No independent review",
+      "reason": "no reviewer adapter configured",
+      "impact": "gate recorded as verified_pending_review",
+      "requires_product_owner_acknowledgement": true
+    }
+  ],
+  "self_review_fixes": [
+    "SpotBugs rejected Optional-returning parsers that returned null; the parsers now return plain values and the validation is explicit",
+    "the FEAT-002 token refresh test expected the old empty-state copy; the catalog now distinguishes an empty marketplace from an empty filtered result"
+  ],
+  "query_timings": "not measured; NFR-002 compliance is not claimed without a load test"
+}
