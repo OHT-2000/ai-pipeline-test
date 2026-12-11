@@ -1,0 +1,165 @@
+{
+  "feature_id": "FEAT-001",
+  "baseline_id": "baseline-1",
+  "baseline_sha256": "a680950a1cbaa8f65634946f633bf0d8cae10ea884d550cc515cc0da887583f0",
+  "phase": "coder",
+  "mode": "native-checkpoint",
+  "agent": "coding-agent role pass \u2014 same session, OpenHands agent (no independent coder adapter configured)",
+  "completed_at": "2026-12-11T10:31:11Z",
+  "environment": {
+    "java": "21.0.13.1 (Debian OpenJDK)",
+    "maven": "3.9.9",
+    "docker": "26.1.5 (daemon started in-session, vfs storage driver)",
+    "postgres_image": "postgres:16-alpine (Testcontainers, real instance)",
+    "node": "24.22.3"
+  },
+  "changed_paths": [
+    ".gitignore",
+    "backend/Dockerfile",
+    "backend/checkstyle.xml",
+    "backend/pmd-ruleset.xml",
+    "backend/pom.xml",
+    "backend/spotbugs-exclude.xml",
+    "backend/src/main/java/com/marketplace/MarketplaceApplication.java",
+    "backend/src/main/java/com/marketplace/platform/error/DomainError.java",
+    "backend/src/main/java/com/marketplace/platform/error/ErrorCodes.java",
+    "backend/src/main/java/com/marketplace/platform/error/FieldViolation.java",
+    "backend/src/main/java/com/marketplace/platform/error/GlobalExceptionHandler.java",
+    "backend/src/main/java/com/marketplace/platform/error/ProblemDetailsFactory.java",
+    "backend/src/main/java/com/marketplace/platform/error/Result.java",
+    "backend/src/main/java/com/marketplace/platform/error/ResultResponses.java",
+    "backend/src/main/java/com/marketplace/platform/health/DatabaseProbe.java",
+    "backend/src/main/java/com/marketplace/platform/health/HealthController.java",
+    "backend/src/main/java/com/marketplace/platform/health/JdbcDatabaseProbe.java",
+    "backend/src/main/java/com/marketplace/platform/money/Money.java",
+    "backend/src/main/java/com/marketplace/platform/web/CorrelationIdFilter.java",
+    "backend/src/main/resources/application.yml",
+    "backend/src/main/resources/db/migration/V001__platform_foundation.sql",
+    "backend/src/test/java/com/marketplace/platform/AbstractIntegrationTest.java",
+    "backend/src/test/java/com/marketplace/platform/ArchitectureTest.java",
+    "backend/src/test/java/com/marketplace/platform/ContractDocumentationTest.java",
+    "backend/src/test/java/com/marketplace/platform/ErrorCatalogueTest.java",
+    "backend/src/test/java/com/marketplace/platform/FlywayMigrationTest.java",
+    "backend/src/test/java/com/marketplace/platform/HealthControllerTest.java",
+    "backend/src/test/java/com/marketplace/platform/HealthEndpointTest.java",
+    "backend/src/test/java/com/marketplace/platform/MoneySerializationTest.java",
+    "backend/src/test/java/com/marketplace/platform/RepositoryFiles.java",
+    "backend/src/test/java/com/marketplace/platform/ResultAndErrorContractTest.java",
+    "frontend/Dockerfile",
+    "frontend/index.html",
+    "infra/docker-compose.yml",
+    "infra/nginx.conf"
+  ],
+  "checks": [
+    {
+      "id": "backend-tests",
+      "argv": [
+        "mvn",
+        "-B",
+        "-f",
+        "backend/pom.xml",
+        "test",
+        "-Dgroups=feature-001"
+      ],
+      "exit_code": 0,
+      "summary": "Tests run: 21, Failures: 0, Errors: 0, Skipped: 0",
+      "evidence": "development/reports/FEAT-001/backend-tests.log"
+    },
+    {
+      "id": "backend-static",
+      "argv": [
+        "mvn",
+        "-B",
+        "-f",
+        "backend/pom.xml",
+        "verify",
+        "-DskipTests"
+      ],
+      "exit_code": 0,
+      "summary": "Checkstyle 0 violations; PMD 0 failures; SpotBugs 0 bugs; BUILD SUCCESS",
+      "evidence": "development/reports/FEAT-001/backend-static.log"
+    },
+    {
+      "id": "compose-config",
+      "argv": [
+        "docker",
+        "compose",
+        "-f",
+        "infra/docker-compose.yml",
+        "config",
+        "--quiet"
+      ],
+      "exit_code": 0,
+      "summary": "compose model validates",
+      "evidence": "development/reports/FEAT-001/compose-config.log"
+    }
+  ],
+  "acceptance_criteria": {
+    "AC-001": [
+      "HealthEndpointTest.health_returnsUpWithDbUp",
+      "HealthControllerTest.health_returnsServiceUnavailableWithDbDown",
+      "HealthControllerTest.health_probeThrowing_isTreatedAsDown",
+      "HealthControllerTest.health_returnsUp"
+    ],
+    "AC-002": [
+      "HealthEndpointTest.unknownPath_returnsProblemJsonWithoutInternals",
+      "HealthEndpointTest.clientCorrelationId_isEchoedAndUsedAsInstance",
+      "HealthEndpointTest.generatedCorrelationId_isEchoed",
+      "ErrorCatalogueTest.everyCodeIsDocumented"
+    ],
+    "AC-003": [
+      "HealthEndpointTest.wrongParameterType_returnsValidationProblem",
+      "ResultAndErrorContractTest.invalidBody_returnsValidationProblemWithFieldName"
+    ],
+    "AC-004": [
+      "ResultAndErrorContractTest.resultErr_mapsToDeclaredStatus",
+      "ResultAndErrorContractTest.resultOk_mapsToSuccess"
+    ],
+    "AC-005": [
+      "FlywayMigrationTest.migrations_applyOnceAndAreIdempotent",
+      "FlywayMigrationTest.auditLog_isAppendOnly"
+    ],
+    "AC-006": [
+      "MoneySerializationTest.money_serializesAsMinorUnitsAndCurrency",
+      "MoneySerializationTest.instant_serializesAsUtcIso8601",
+      "MoneySerializationTest.money_rejectsInvalidValues"
+    ],
+    "AC-007": [
+      "ContractDocumentationTest.implementedEndpoints_areDocumented"
+    ],
+    "AC-008": [
+      "ResultAndErrorContractTest.unhandledException_returnsInternalErrorWithoutInternals"
+    ]
+  },
+  "deviations": [
+    {
+      "id": "D-01",
+      "summary": "Testcontainers test classes are named *Test, not *IT",
+      "reason": "the frozen check executes surefire (mvn test); an *IT naming would leave the gate green while running nothing",
+      "impact": "deviates from coding-standards naming; behaviour is stricter, not weaker",
+      "requires_product_owner_acknowledgement": true
+    },
+    {
+      "id": "D-02",
+      "summary": "JaCoCo coverage gate not bound to the default build",
+      "reason": "no domain/application package exists yet, so an 80% bundle rule would be vacuous or failing on an empty set",
+      "impact": "NFR-007 unenforced for FEAT-001; the `coverage` profile is ready and must be enabled with FEAT-003",
+      "requires_product_owner_acknowledgement": true
+    },
+    {
+      "id": "D-03",
+      "summary": "Unsupported Content-Type returns 400 MARKETPLACE_VALIDATION_FAILED instead of 415",
+      "reason": "the frozen error catalogue has no 415 code and may not be edited",
+      "impact": "the client still receives a 4xx problem document; a 415 code needs a change request",
+      "requires_product_owner_acknowledgement": true
+    }
+  ],
+  "self_review_fixes": [
+    "unchecked casts in Result and ResultResponses replaced by exhaustive switch",
+    "unsupported media type no longer degrades to 500",
+    "SpotBugs NP_NULL_ON_SOME_PATH fixed by hoisting getRequiredType()",
+    "ArchUnit rules were silently skipped under -Dgroups; rewritten as plain JUnit tests",
+    "health probe exception now treated as DOWN instead of 500"
+  ],
+  "changed_path_count": 35
+}

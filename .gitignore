@@ -1,0 +1,21 @@
+# Build output
+backend/target/
+frontend/node_modules/
+frontend/dist/
+
+# Local environment and secrets
+.env
+.env.local
+*.pem
+*.key
+
+# Tooling
+.idea/
+.vscode/
+*.iml
+.DS_Store
+
+# Python caches
+__pycache__/
+*.pyc
+.pytest_cache/
