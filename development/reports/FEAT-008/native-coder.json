@@ -5,8 +5,8 @@
   "phase": "coder",
   "mode": "native",
   "agent": "coding-agent role pass \u2014 same session (no independent coder adapter configured)",
-  "completed_at": "2026-12-11T14:51:51Z",
-  "scope": "orders, simulated capture, ledger, payment window, completion (backend)",
+  "completed_at": "2026-12-11T14:55:37Z",
+  "scope": "orders, simulated capture, ledger, payment window, completion and the orders UI",
   "checks": [
     {
       "id": "backend-tests",
@@ -47,6 +47,45 @@
       "exit_code": 0,
       "summary": "all earlier feature tests pass in the same run",
       "evidence": "development/reports/FEAT-008/backend-verify.log"
+    },
+    {
+      "id": "frontend-tests",
+      "argv": [
+        "npm",
+        "--prefix",
+        "frontend",
+        "run",
+        "test",
+        "--",
+        "--run"
+      ],
+      "exit_code": 0,
+      "summary": "33 tests, 4 for the orders UI",
+      "evidence": "development/reports/FEAT-008/frontend-tests.log"
+    },
+    {
+      "id": "frontend-lint",
+      "argv": [
+        "npm",
+        "--prefix",
+        "frontend",
+        "run",
+        "lint"
+      ],
+      "exit_code": 0,
+      "summary": "no lint errors",
+      "evidence": "development/reports/FEAT-008/frontend-lint.log"
+    },
+    {
+      "id": "frontend-typecheck",
+      "argv": [
+        "npx",
+        "tsc",
+        "--noEmit"
+      ],
+      "exit_code": 0,
+      "summary": "no type errors",
+      "evidence": "development/reports/FEAT-008/frontend-typecheck.log"
     }
   ],
   "acceptance_criteria": {
@@ -80,13 +119,6 @@
   },
   "deviations": [
     {
-      "id": "D-29",
-      "summary": "No orders UI yet",
-      "reason": "session budget",
-      "impact": "orders are reachable only through the API",
-      "requires_product_owner_acknowledgement": true
-    },
-    {
       "id": "D-30",
       "summary": "GET /orders returns the full OrderView instead of a narrower OrderSummary",
       "reason": "one projection keeps the contract simpler",
@@ -104,9 +136,20 @@
   "notes": [
     "the ledger is append-only through the platform reject_mutation trigger, so tests clean with TRUNCATE",
     "PayOrder asserts the ledger balances before committing; a failed capture rolls back payment, order and ledger together",
-    "the auction close path now writes a full order row through the same OrderPort (origin AUCTION_WIN)"
+    "the auction close path now writes a full order row through the same OrderPort (origin AUCTION_WIN)",
+    "D-29 closed: a buyer can pay and cancel from the order page, and the counterparty contact appears as soon as the order is paid"
   ],
   "self_review_fixes": [
     "the append-only ledger trigger blocked cascade deletes in three older test suites; they now truncate orders first"
+  ],
+  "resolved_deviations": [
+    {
+      "id": "D-29",
+      "summary": "orders UI delivered",
+      "resolution": "OrdersPage lists purchases and sales, OrderDetailPage pays, cancels and confirms receipt, and every money label says simulated",
+      "verified_by": [
+        "orders.test.tsx"
+      ]
+    }
   ]
 }
