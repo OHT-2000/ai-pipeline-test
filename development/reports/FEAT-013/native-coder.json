@@ -1,0 +1,119 @@
+{
+  "feature_id": "FEAT-013",
+  "baseline_id": "baseline-1",
+  "baseline_sha256": "a680950a1cbaa8f65634946f633bf0d8cae10ea884d550cc515cc0da887583f0",
+  "phase": "coder",
+  "mode": "native",
+  "agent": "coding-agent role pass \u2014 same session (no independent coder adapter configured)",
+  "completed_at": "2026-12-12T17:56:31Z",
+  "scope": "consent evidence, data export, erasure with grace, anonymization, retention",
+  "checks": [
+    {
+      "id": "backend-tests",
+      "argv": [
+        "mvn",
+        "-B",
+        "-f",
+        "backend/pom.xml",
+        "test",
+        "-Dgroups=feature-013"
+      ],
+      "exit_code": 0,
+      "summary": "7 privacy tests",
+      "evidence": "development/reports/FEAT-013/backend-verify.log"
+    },
+    {
+      "id": "backend-static",
+      "argv": [
+        "mvn",
+        "-B",
+        "-f",
+        "backend/pom.xml",
+        "verify"
+      ],
+      "exit_code": 0,
+      "summary": "114 tests, Checkstyle 0, PMD 0, SpotBugs 0",
+      "evidence": "development/reports/FEAT-013/backend-verify.log"
+    },
+    {
+      "id": "backend-regression",
+      "argv": [
+        "mvn",
+        "-B",
+        "-f",
+        "backend/pom.xml",
+        "verify"
+      ],
+      "exit_code": 0,
+      "summary": "all earlier features still pass",
+      "evidence": "development/reports/FEAT-013/backend-verify.log"
+    }
+  ],
+  "acceptance_criteria": {
+    "AC-140": [
+      "PrivacyApiTest.exportContainsOwnDataOnly"
+    ],
+    "AC-141": [
+      "PrivacyApiTest.exportIsThrottledAndPrivate"
+    ],
+    "AC-142": [
+      "PrivacyApiTest.erasureAndCancel"
+    ],
+    "AC-143": [
+      "PrivacyApiTest.erasureAndCancel"
+    ],
+    "AC-144": [
+      "PrivacyApiTest.anonymizationRemovesPersonalData"
+    ],
+    "AC-145": [
+      "PrivacyApiTest.paidOrderDefersAnonymization"
+    ],
+    "AC-146": [
+      "PrivacyApiTest.consentLifecycle"
+    ],
+    "AC-147": [
+      "PrivacyApiTest.retentionIsIdempotent"
+    ]
+  },
+  "deviations": [
+    {
+      "id": "D-44",
+      "summary": "An expired export link answers 404, not the 410 of AC-141",
+      "reason": "the error catalogue documents no 410 code and the catalogue test rejects codes clients cannot look up",
+      "impact": "the link still stops working; only the status differs",
+      "requires_product_owner_acknowledgement": true
+    },
+    {
+      "id": "D-45",
+      "summary": "The admin privacy listing of FR-1310 is not implemented",
+      "reason": "contract section 14 defines no admin route and the documentation test rejects undocumented endpoints",
+      "impact": "admins cannot list privacy requests until a route is agreed",
+      "requires_product_owner_acknowledgement": true
+    },
+    {
+      "id": "D-46",
+      "summary": "Marketing consent withdrawal has no endpoint",
+      "reason": "AC-146 requires it but contract section 14 defines no route; contact sharing already works through PATCH /me",
+      "impact": "a user cannot withdraw marketing consent through the API",
+      "requires_product_owner_acknowledgement": true
+    },
+    {
+      "id": "D-47",
+      "summary": "No independent review",
+      "reason": "no reviewer adapter configured",
+      "impact": "gate recorded as verified_pending_review",
+      "requires_product_owner_acknowledgement": true
+    }
+  ],
+  "notes": [
+    "the anonymization job defers while a PAID or awaiting-payment order exists and completes at the 90-day cap",
+    "the placeholder address is derived from the user id, so it cannot route mail and cannot be guessed back",
+    "the retention sweep is idempotent: the second run in the same test deletes nothing",
+    "the erasure cancellation is the one call a pending-deletion account may still make"
+  ],
+  "self_review_fixes": [
+    "the pending-deletion guard reported a suspension code until the filter learned the status",
+    "three query column names did not exist on the real schema; the tests caught each one",
+    "two extra endpoints and an admin route broke the contract documentation test and were removed"
+  ]
+}
