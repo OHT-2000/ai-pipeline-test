@@ -23,6 +23,11 @@ services:
     image: motoserver/moto:latest
     ports:
       - "9000:5000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/')"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
 
   backend:
     build:
@@ -31,8 +36,8 @@ services:
       DB_URL: jdbc:postgresql://postgres:5432/marketplace
       DB_USER: marketplace
       DB_PASSWORD: marketplace
-      JWT_SECRET: ${JWT_SECRET:-local-dev-only-change-me}
-      STORAGE_ENDPOINT: http://storage:9000
+      JWT_SECRET: ${JWT_SECRET:-local-development-only-secret-change-me-please}
+      STORAGE_ENDPOINT: http://storage:5000
       STORAGE_PUBLIC_ENDPOINT: http://localhost:9000
       STORAGE_ACCESS_KEY: local
       STORAGE_SECRET_KEY: localsecret
@@ -45,7 +50,7 @@ services:
       postgres:
         condition: service_healthy
       storage:
-        condition: service_started
+        condition: service_healthy
     ports:
       - "8080:8080"
 

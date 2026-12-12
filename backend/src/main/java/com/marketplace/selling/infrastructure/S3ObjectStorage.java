@@ -32,6 +32,8 @@ import software.amazon.awssdk.services.s3.presigner.model.PutObjectPresignReques
 public class S3ObjectStorage implements ObjectStorage {
 
     private static final Logger log = LoggerFactory.getLogger(S3ObjectStorage.class);
+    private static final int PREPARE_ATTEMPTS = 10;
+    private static final Duration PREPARE_RETRY_DELAY = Duration.ofSeconds(2);
 
     private final S3Client client;
     private final S3Presigner presigner;
@@ -121,20 +123,37 @@ public class S3ObjectStorage implements ObjectStorage {
      */
     @PostConstruct
     void prepareBucket() {
+        for (int attempt = 1; attempt <= PREPARE_ATTEMPTS; attempt += 1) {
+            try {
+                ensureBucket();
+                client.putBucketCors(builder -> builder.bucket(bucket).corsConfiguration(
+                        CORSConfiguration.builder().corsRules(CORSRule.builder()
+                                .allowedMethods("GET", "PUT", "HEAD")
+                                .allowedOrigins("*")
+                                .allowedHeaders("*")
+                                .exposeHeaders("ETag")
+                                .maxAgeSeconds(3000)
+                                .build()).build()));
+                log.info("Object storage bucket {} is ready and accepts browser uploads", bucket);
+                return;
+            } catch (RuntimeException failure) {
+                if (attempt == PREPARE_ATTEMPTS) {
+                    log.warn("Could not prepare object storage bucket {} after {} attempts: {}. "
+                            + "Browser uploads will fail until it is reachable.",
+                            bucket, PREPARE_ATTEMPTS, failure.getMessage());
+                    return;
+                }
+                log.info("Object storage not ready yet (attempt {}), retrying", attempt);
+                sleep();
+            }
+        }
+    }
+
+    private static void sleep() {
         try {
-            ensureBucket();
-            client.putBucketCors(builder -> builder.bucket(bucket).corsConfiguration(
-                    CORSConfiguration.builder().corsRules(CORSRule.builder()
-                            .allowedMethods("GET", "PUT", "HEAD")
-                            .allowedOrigins("*")
-                            .allowedHeaders("*")
-                            .exposeHeaders("ETag")
-                            .maxAgeSeconds(3000)
-                            .build()).build()));
-            log.info("Object storage bucket {} is ready and accepts browser uploads", bucket);
-        } catch (RuntimeException failure) {
-            log.warn("Could not prepare object storage bucket {}: {}. Uploads from the browser may be "
-                    + "blocked by CORS.", bucket, failure.getMessage());
+            Thread.sleep(PREPARE_RETRY_DELAY.toMillis());
+        } catch (InterruptedException interrupted) {
+            Thread.currentThread().interrupt();
         }
     }
 
