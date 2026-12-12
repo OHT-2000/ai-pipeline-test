@@ -1,0 +1,112 @@
+{
+  "feature_id": "FEAT-011",
+  "baseline_id": "baseline-1",
+  "baseline_sha256": "a680950a1cbaa8f65634946f633bf0d8cae10ea884d550cc515cc0da887583f0",
+  "phase": "coder",
+  "mode": "native",
+  "agent": "coding-agent role pass \u2014 same session (no independent coder adapter configured)",
+  "completed_at": "2026-12-12T15:58:27Z",
+  "scope": "banners with scheduling and daily counters, admin banner and category endpoints",
+  "checks": [
+    {
+      "id": "backend-tests",
+      "argv": [
+        "mvn",
+        "-B",
+        "-f",
+        "backend/pom.xml",
+        "test",
+        "-Dgroups=feature-011"
+      ],
+      "exit_code": 0,
+      "summary": "6 feature tests",
+      "evidence": "development/reports/FEAT-011/backend-tests.log"
+    },
+    {
+      "id": "backend-static",
+      "argv": [
+        "mvn",
+        "-B",
+        "-f",
+        "backend/pom.xml",
+        "verify"
+      ],
+      "exit_code": 0,
+      "summary": "101 tests, Checkstyle 0, PMD 0, SpotBugs 0",
+      "evidence": "development/reports/FEAT-011/backend-verify.log"
+    },
+    {
+      "id": "backend-regression",
+      "argv": [
+        "mvn",
+        "-B",
+        "-f",
+        "backend/pom.xml",
+        "verify"
+      ],
+      "exit_code": 0,
+      "summary": "all earlier feature tests pass in the same run",
+      "evidence": "development/reports/FEAT-011/backend-verify.log"
+    }
+  ],
+  "acceptance_criteria": {
+    "AC-120": [
+      "BannerApiTest.createdBannerIsServed"
+    ],
+    "AC-121": [
+      "BannerApiTest.onlyAdminMayAdminister"
+    ],
+    "AC-122": [
+      "BannerApiTest.onlyOneCurrentBannerPerSlot"
+    ],
+    "AC-123": [
+      "BannerApiTest.countersAccumulate"
+    ],
+    "AC-124": [
+      "BannerApiTest.validationRefusesUnsafeBanners"
+    ],
+    "AC-125": [
+      "BannerApiTest.softDeleteKeepsStatistics"
+    ]
+  },
+  "deviations": [
+    {
+      "id": "D-37",
+      "summary": "No admin UI for banners or categories",
+      "reason": "session budget after the backend detours",
+      "impact": "banner and category management is API-only",
+      "requires_product_owner_acknowledgement": true
+    },
+    {
+      "id": "D-38",
+      "summary": "A duplicate category slug returns 400, not 409",
+      "reason": "the error catalogue has no code for a duplicate slug and I will not invent an undocumented one",
+      "impact": "clients see a validation error on the slug field instead of a conflict",
+      "requires_product_owner_acknowledgement": true
+    },
+    {
+      "id": "D-39",
+      "summary": "The banner body accepts imageUrl directly as well as mediaId",
+      "reason": "there is no media content endpoint to derive a URL from a media id",
+      "impact": "the admin client supplies the image URL itself",
+      "requires_product_owner_acknowledgement": true
+    },
+    {
+      "id": "D-40",
+      "summary": "No independent review",
+      "reason": "no reviewer adapter configured",
+      "impact": "gate recorded as verified_pending_review",
+      "requires_product_owner_acknowledgement": true
+    }
+  ],
+  "notes": [
+    "the public payload carries no scheduling, counters or visitor identifiers, so nothing can be joined back to a person",
+    "impressions and clicks are aggregated per banner and UTC day, which is all the reporting needs",
+    "a soft-deleted banner leaves its slot but keeps its daily statistics, as AC-125 requires"
+  ],
+  "self_review_fixes": [
+    "Result.ok(null) throws because Result rejects null, so 204 endpoints now return Boolean.TRUE",
+    "the new category repository collided with the existing selling one on the bean name jdbcCategoryRepository; it is now JdbcAdminCategoryRepository",
+    "DomainError.validation needs FieldViolation values, not strings, so the calls were rewritten"
+  ]
+}
