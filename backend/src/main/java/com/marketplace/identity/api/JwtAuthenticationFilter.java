@@ -65,8 +65,9 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             }
             String accountStatus = jdbc.queryForList("select status from app_user where id = ?",
                     String.class, principal.get().id()).stream().findFirst().orElse("ACTIVE");
-            if (!"ACTIVE".equals(accountStatus)) {
-                suspended(request, response);
+            boolean mayCancelErasure = path.endsWith("/privacy/erasure/cancel");
+            if (!"ACTIVE".equals(accountStatus) && !mayCancelErasure) {
+                blocked(request, response, accountStatus);
                 return;
             }
             request.setAttribute(PRINCIPAL_ATTRIBUTE, principal.get());
@@ -92,8 +93,12 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         return token.isEmpty() ? null : token;
     }
 
-    private void suspended(HttpServletRequest request, HttpServletResponse response) throws IOException {
-        DomainError error = DomainError.of(ErrorCodes.ACCOUNT_SUSPENDED, "This account is suspended");
+    /** AC-142: a pending deletion is reported as such, not as a suspension. */
+    private void blocked(HttpServletRequest request, HttpServletResponse response, String accountStatus)
+            throws IOException {
+        DomainError error = "PENDING_DELETION".equals(accountStatus)
+                ? DomainError.of(ErrorCodes.ACCOUNT_PENDING_DELETION, "This account is pending deletion")
+                : DomainError.of(ErrorCodes.ACCOUNT_SUSPENDED, "This account is suspended");
         response.setStatus(error.status().value());
         response.setContentType(MediaType.APPLICATION_PROBLEM_JSON_VALUE);
         objectMapper.writeValue(response.getOutputStream(),

@@ -52,6 +52,8 @@ public enum ErrorCodes {
     THREAD_CLOSED("MARKETPLACE_THREAD_CLOSED", HttpStatus.CONFLICT, "Thread closed"),
     SELF_MODERATION("MARKETPLACE_SELF_MODERATION", HttpStatus.FORBIDDEN, "Cannot moderate own content"),
     DUPLICATE_REPORT("MARKETPLACE_DUPLICATE_REPORT", HttpStatus.CONFLICT, "Report already open"),
+    EXPORT_THROTTLED("MARKETPLACE_EXPORT_THROTTLED", HttpStatus.TOO_MANY_REQUESTS,
+            "An export was already produced in the last 24 hours"),
     RATE_LIMITED("MARKETPLACE_RATE_LIMITED", HttpStatus.TOO_MANY_REQUESTS, "Rate limit exceeded"),
     NOT_FOUND("MARKETPLACE_NOT_FOUND", HttpStatus.NOT_FOUND, "Resource not found"),
     METHOD_NOT_ALLOWED("MARKETPLACE_METHOD_NOT_ALLOWED", HttpStatus.METHOD_NOT_ALLOWED, "Method not allowed"),
