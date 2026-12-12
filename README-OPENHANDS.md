@@ -31,3 +31,15 @@ Official documentation:
 - https://docs.openhands.dev/overview/skills/keyword
 - https://docs.openhands.dev/openhands/usage/automations/overview
 - https://docs.openhands.dev/openhands/usage/use-cases/software-factory
+
+## Running the marketplace locally
+`docker compose -f infra/docker-compose.yml up --build` starts Postgres, MinIO, the backend and the frontend, and seeds 100 listings.
+
+Two storage variables matter, and mixing them up produces a confusing browser error:
+
+- `STORAGE_ENDPOINT` is the host the backend uses for server-side calls. Inside compose that is `http://minio:9000`.
+- `STORAGE_PUBLIC_ENDPOINT` is the host written into presigned URLs, because those URLs are used by the browser. That must be `http://localhost:9000`.
+
+Running the backend outside compose? Start MinIO first (`docker compose -f infra/docker-compose.yml up -d minio postgres`) and leave both variables at their defaults, which point at `http://localhost:9000`. The backend refuses to start without an endpoint rather than silently falling back to AWS S3.
+
+The storage bucket is created on startup and given a CORS policy that allows browser uploads.
