@@ -42,6 +42,7 @@ class CatalogApiTest extends AbstractIntegrationTest {
         jdbc.update("delete from listing_image");
         jdbc.update("delete from media_upload");
         jdbc.update("delete from listing_revision");
+        jdbc.execute("truncate table marketplace_order cascade");
         jdbc.update("delete from listing");
         jdbc.update("delete from app_user where email like 'catalog-%'");
         categoryId = jdbc.queryForObject("select id from category where slug = 'cameras'", UUID.class);

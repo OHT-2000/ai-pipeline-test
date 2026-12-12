@@ -14,6 +14,7 @@ import { InquiriesPage } from '../features/inquiries/InquiriesPage';
 import { InquiryThreadPage } from '../features/inquiries/InquiryThreadPage';
 import { ListingDetailPage } from '../features/listing/ListingDetailPage';
 import { ModerationPage } from '../features/moderation/ModerationPage';
+import { OrderDetailPage } from '../features/orders/OrderDetailPage';
 import { OrdersPage } from '../features/orders/OrdersPage';
 import { SellPage } from '../features/selling/SellPage';
 import { Layout } from './layout';
@@ -51,6 +52,14 @@ export const routes: RouteObject[] = [
         element: (
           <RequireAuth>
             <OrdersPage />
+          </RequireAuth>
+        ),
+      },
+      {
+        path: 'orders/:id',
+        element: (
+          <RequireAuth>
+            <OrderDetailPage />
           </RequireAuth>
         ),
       },

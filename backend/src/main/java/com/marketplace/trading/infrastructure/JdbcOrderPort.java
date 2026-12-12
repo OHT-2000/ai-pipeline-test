@@ -18,9 +18,13 @@ public class JdbcOrderPort implements OrderPort {
     @Override
     public UUID createForSale(UUID listingId, UUID buyerId, long amountMinor, String currency) {
         jdbc.update("""
-                insert into marketplace_order (listing_id, buyer_id, amount_minor, currency)
-                values (?, ?, ?, ?) on conflict (listing_id) do nothing
-                """, listingId, buyerId, amountMinor, currency);
+                insert into marketplace_order (listing_id, buyer_id, seller_id, origin, item_price_minor,
+                    fee_minor, total_minor, currency, status, payment_due_at)
+                select l.id, ?, l.seller_id, 'AUCTION_WIN', ?, 0, ?, ?, 'AWAITING_PAYMENT',
+                       now() + interval '48 hours'
+                from listing l where l.id = ?
+                on conflict (listing_id) do nothing
+                """, buyerId, amountMinor, amountMinor, currency, listingId);
         List<UUID> ids = jdbc.queryForList("select id from marketplace_order where listing_id = ?",
                 UUID.class, listingId);
         return ids.isEmpty() ? null : ids.get(0);
