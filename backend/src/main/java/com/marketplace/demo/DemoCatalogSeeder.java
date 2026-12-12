@@ -121,6 +121,7 @@ public class DemoCatalogSeeder implements ApplicationRunner {
         Long live = jdbc.queryForObject("select count(*) from listing where status = 'ACTIVE'", Long.class);
         if (live != null && live > 0) {
             log.info("Demo catalogue seed skipped: {} live listings already exist", live);
+            repairMissingObjects();
             return;
         }
         List<UUID> categories = jdbc.queryForList("select id from category order by slug", UUID.class);
@@ -170,6 +171,30 @@ public class DemoCatalogSeeder implements ApplicationRunner {
             created += 1;
         }
         log.info("Demo catalogue seed created {} published listings", created);
+    }
+
+    /**
+     * Local storage is in memory, so restarting it empties the bucket while the rows survive.
+     * Rewrite the tiles the rows still point at rather than leaving blank cards behind.
+     */
+    private void repairMissingObjects() {
+        List<String> keys = jdbc.queryForList(
+                "select object_key from media_upload where object_key like 'demo/%'", String.class);
+        int repaired = 0;
+        for (String key : keys) {
+            if (storage.read(key).isPresent()) {
+                continue;
+            }
+            try {
+                storage.put(key, tile(Math.floorMod(key.hashCode(), 8)), "image/png");
+                repaired += 1;
+            } catch (RuntimeException failure) {
+                log.warn("Could not restore {}: {}", key, failure.getMessage());
+            }
+        }
+        if (repaired > 0) {
+            log.info("Restored {} demo images that were missing from storage", repaired);
+        }
     }
 
     private List<UUID> ensureSellers() {
