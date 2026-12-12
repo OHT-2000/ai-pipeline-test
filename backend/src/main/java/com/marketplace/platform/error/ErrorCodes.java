@@ -46,6 +46,8 @@ public enum ErrorCodes {
     AUCTION_CLOSED("MARKETPLACE_AUCTION_CLOSED", HttpStatus.CONFLICT, "Auction closed"),
     ALREADY_SOLD("MARKETPLACE_ALREADY_SOLD", HttpStatus.CONFLICT, "Listing already sold"),
     BUY_NOW_UNAVAILABLE("MARKETPLACE_BUY_NOW_UNAVAILABLE", HttpStatus.CONFLICT, "Buy now unavailable"),
+    SELF_PURCHASE("MARKETPLACE_SELF_PURCHASE", HttpStatus.FORBIDDEN, "Seller cannot buy"),
+    PAYMENT_WINDOW_CLOSED("MARKETPLACE_PAYMENT_WINDOW_CLOSED", HttpStatus.CONFLICT, "Payment window closed"),
     RATE_LIMITED("MARKETPLACE_RATE_LIMITED", HttpStatus.TOO_MANY_REQUESTS, "Rate limit exceeded"),
     NOT_FOUND("MARKETPLACE_NOT_FOUND", HttpStatus.NOT_FOUND, "Resource not found"),
     METHOD_NOT_ALLOWED("MARKETPLACE_METHOD_NOT_ALLOWED", HttpStatus.METHOD_NOT_ALLOWED, "Method not allowed"),

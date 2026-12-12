@@ -58,7 +58,7 @@ class TradingApiTest extends AbstractIntegrationTest {
 
     @BeforeEach
     void clean() {
-        jdbc.update("delete from marketplace_order");
+        jdbc.execute("truncate table marketplace_order cascade");
         jdbc.update("delete from idempotency_key");
         jdbc.update("update auction set current_high_bid_id = null");
         jdbc.update("delete from bid");
@@ -67,6 +67,7 @@ class TradingApiTest extends AbstractIntegrationTest {
         jdbc.update("delete from listing_image");
         jdbc.update("delete from media_upload");
         jdbc.update("delete from listing_revision");
+        jdbc.execute("truncate table marketplace_order cascade");
         jdbc.update("delete from listing");
         jdbc.update("delete from app_user where email like 'trader-%'");
         categoryId = jdbc.queryForObject("select id from category where slug = 'cameras'", UUID.class);
