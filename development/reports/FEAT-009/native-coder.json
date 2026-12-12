@@ -5,8 +5,8 @@
   "phase": "coder",
   "mode": "native",
   "agent": "coding-agent role pass \u2014 same session (no independent coder adapter configured)",
-  "completed_at": "2026-12-11T15:13:55Z",
-  "scope": "inquiry threads and messages (backend)",
+  "completed_at": "2026-12-12T12:30:38Z",
+  "scope": "inquiry threads, messages and the inquiries UI",
   "checks": [
     {
       "id": "backend-tests",
@@ -47,6 +47,45 @@
       "exit_code": 0,
       "summary": "all earlier feature tests pass in the same run",
       "evidence": "development/reports/FEAT-009/backend-verify.log"
+    },
+    {
+      "id": "frontend-tests",
+      "argv": [
+        "npm",
+        "--prefix",
+        "frontend",
+        "run",
+        "test",
+        "--",
+        "--run"
+      ],
+      "exit_code": 0,
+      "summary": "33 tests, 4 for the inquiries UI",
+      "evidence": "development/reports/FEAT-009/frontend-tests.log"
+    },
+    {
+      "id": "frontend-lint",
+      "argv": [
+        "npm",
+        "--prefix",
+        "frontend",
+        "run",
+        "lint"
+      ],
+      "exit_code": 0,
+      "summary": "no lint errors",
+      "evidence": "development/reports/FEAT-009/frontend-lint.log"
+    },
+    {
+      "id": "frontend-typecheck",
+      "argv": [
+        "npx",
+        "tsc",
+        "--noEmit"
+      ],
+      "exit_code": 0,
+      "summary": "no type errors",
+      "evidence": "development/reports/FEAT-009/frontend-typecheck.log"
     }
   ],
   "acceptance_criteria": {
@@ -74,13 +113,6 @@
   },
   "deviations": [
     {
-      "id": "D-32",
-      "summary": "No inquiries UI yet",
-      "reason": "session budget",
-      "impact": "/inquiries stays a placeholder; threads are reachable through the API",
-      "requires_product_owner_acknowledgement": true
-    },
-    {
       "id": "D-33",
       "summary": "Read receipts not implemented",
       "reason": "FR-906 is described but no acceptance criterion measures it",
@@ -98,10 +130,21 @@
   "notes": [
     "the thread payload carries display name and city only, so AC-105 holds even when the seller enabled contact sharing",
     "a message is refused before it is stored when it contains markup or exceeds 2000 characters, so the database check is a backstop",
-    "the thread unique constraint is (listing_id, buyer_id), which makes open-or-get safe under a retry"
+    "the thread unique constraint is (listing_id, buyer_id), which makes open-or-get safe under a retry",
+    "D-32 closed: the listing page opens or resumes a thread, and a closed thread hides the composer while keeping the history"
   ],
   "self_review_fixes": [
     "the first view serialised flat buyerId fields; it now returns nested buyer and seller objects as the contract shows",
     "a stale V007 migration in target/classes broke the trading tests on this branch; it was a build artefact, not a code defect"
+  ],
+  "resolved_deviations": [
+    {
+      "id": "D-32",
+      "summary": "inquiries UI delivered",
+      "resolution": "InquiriesPage lists buyer and seller conversations, InquiryThreadPage reads, sends and closes, and the listing page offers Ask the seller",
+      "verified_by": [
+        "inquiries.test.tsx"
+      ]
+    }
   ]
 }

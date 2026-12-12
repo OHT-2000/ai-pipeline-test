@@ -6,6 +6,7 @@ import { PageShell } from '../../components/pageShell';
 import { BidHistory } from '../bidding/BidHistory';
 import { BidPanel } from '../bidding/BidPanel';
 import { BuyNowButton } from '../bidding/BuyNowButton';
+import { AskSellerButton } from '../inquiries/AskSellerButton';
 import { formatRemaining } from '../catalog/ListingCard';
 import type { CatalogListing } from '../catalog/ListingCard';
 import { formatMoney } from '../../lib/money';
@@ -102,6 +103,8 @@ export function ListingDetailPage() {
             {item.seller.contact.email ? <a href={`mailto:${item.seller.contact.email}`}>{item.seller.contact.email}</a> : null}
             {item.seller.contact.phone ? <span> · {item.seller.contact.phone}</span> : null}
           </p>
+        ) : session ? (
+          <AskSellerButton listingId={item.id} />
         ) : (
           <p>
             <Link to="/login">Log in to ask the seller</Link>
