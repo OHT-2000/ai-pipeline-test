@@ -18,6 +18,7 @@ import org.springframework.core.Ordered;
 import org.springframework.core.annotation.Order;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Component;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 /**
@@ -36,12 +37,14 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     private final AccessTokenParser tokenParser;
     private final ProblemDetailsFactory problemDetails;
     private final ObjectMapper objectMapper;
+    private final JdbcTemplate jdbc;
 
     public JwtAuthenticationFilter(AccessTokenParser tokenParser, ProblemDetailsFactory problemDetails,
-                                   ObjectMapper objectMapper) {
+                                   ObjectMapper objectMapper, JdbcTemplate jdbc) {
         this.tokenParser = tokenParser;
         this.problemDetails = problemDetails;
         this.objectMapper = objectMapper;
+        this.jdbc = jdbc;
     }
 
     @Override
@@ -58,6 +61,12 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             Optional<AuthenticatedUser> principal = tokenParser.parse(token);
             if (principal.isEmpty()) {
                 unauthorized(request, response);
+                return;
+            }
+            String accountStatus = jdbc.queryForList("select status from app_user where id = ?",
+                    String.class, principal.get().id()).stream().findFirst().orElse("ACTIVE");
+            if (!"ACTIVE".equals(accountStatus)) {
+                suspended(request, response);
                 return;
             }
             request.setAttribute(PRINCIPAL_ATTRIBUTE, principal.get());
@@ -81,6 +90,14 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         }
         String token = header.substring("Bearer ".length()).trim();
         return token.isEmpty() ? null : token;
+    }
+
+    private void suspended(HttpServletRequest request, HttpServletResponse response) throws IOException {
+        DomainError error = DomainError.of(ErrorCodes.ACCOUNT_SUSPENDED, "This account is suspended");
+        response.setStatus(error.status().value());
+        response.setContentType(MediaType.APPLICATION_PROBLEM_JSON_VALUE);
+        objectMapper.writeValue(response.getOutputStream(),
+                problemDetails.from(error, CorrelationIdFilter.of(request)));
     }
 
     private void unauthorized(HttpServletRequest request, HttpServletResponse response) throws IOException {

@@ -1,0 +1,141 @@
+{
+  "feature_id": "FEAT-010",
+  "baseline_id": "baseline-1",
+  "baseline_sha256": "a680950a1cbaa8f65634946f633bf0d8cae10ea884d550cc515cc0da887583f0",
+  "phase": "coder",
+  "mode": "native",
+  "agent": "coding-agent role pass \u2014 same session (no independent coder adapter configured)",
+  "completed_at": "2026-12-12T13:16:41Z",
+  "scope": "reports, moderation decisions, audit trail and the moderation queue UI",
+  "checks": [
+    {
+      "id": "backend-tests",
+      "argv": [
+        "mvn",
+        "-B",
+        "-f",
+        "backend/pom.xml",
+        "test",
+        "-Dgroups=feature-010"
+      ],
+      "exit_code": 0,
+      "summary": "7 feature tests",
+      "evidence": "development/reports/FEAT-010/backend-tests.log"
+    },
+    {
+      "id": "backend-static",
+      "argv": [
+        "mvn",
+        "-B",
+        "-f",
+        "backend/pom.xml",
+        "verify"
+      ],
+      "exit_code": 0,
+      "summary": "95 tests, Checkstyle 0, PMD 0, SpotBugs 0",
+      "evidence": "development/reports/FEAT-010/backend-verify.log"
+    },
+    {
+      "id": "backend-regression",
+      "argv": [
+        "mvn",
+        "-B",
+        "-f",
+        "backend/pom.xml",
+        "verify"
+      ],
+      "exit_code": 0,
+      "summary": "all earlier feature tests pass in the same run",
+      "evidence": "development/reports/FEAT-010/backend-verify.log"
+    },
+    {
+      "id": "frontend-tests",
+      "argv": [
+        "npm",
+        "--prefix",
+        "frontend",
+        "run",
+        "test",
+        "--",
+        "--run"
+      ],
+      "exit_code": 0,
+      "summary": "40 tests, 3 for the moderation UI",
+      "evidence": "development/reports/FEAT-010/frontend-tests.log"
+    },
+    {
+      "id": "frontend-lint",
+      "argv": [
+        "npm",
+        "--prefix",
+        "frontend",
+        "run",
+        "lint"
+      ],
+      "exit_code": 0,
+      "summary": "no lint errors",
+      "evidence": "development/reports/FEAT-010/frontend-lint.log"
+    },
+    {
+      "id": "frontend-typecheck",
+      "argv": [
+        "npx",
+        "tsc",
+        "--noEmit"
+      ],
+      "exit_code": 0,
+      "summary": "no type errors",
+      "evidence": "development/reports/FEAT-010/frontend-typecheck.log"
+    }
+  ],
+  "acceptance_criteria": {
+    "AC-110": [
+      "ModerationApiTest.reportOpensOnce",
+      "moderation.test.tsx: lists open reports"
+    ],
+    "AC-111": [
+      "ModerationApiTest.sellerCannotReportOwnListing"
+    ],
+    "AC-112": [
+      "ModerationApiTest.hideSuspendsListing",
+      "moderation.test.tsx: hide listing"
+    ],
+    "AC-113": [
+      "ModerationApiTest.nonModeratorIsForbidden"
+    ],
+    "AC-114": [
+      "ModerationApiTest.suspensionBlocksTheAccount"
+    ],
+    "AC-115": [
+      "ModerationApiTest.everyDecisionIsAudited",
+      "moderation.test.tsx: dismiss"
+    ],
+    "AC-116": [
+      "ModerationApiTest.restoreDependsOnTheAuctionWindow"
+    ]
+  },
+  "deviations": [
+    {
+      "id": "D-35",
+      "summary": "No suspend or unsuspend controls in the UI",
+      "reason": "a report carries the listing id but not the seller id, so the queue cannot target the seller without another lookup",
+      "impact": "suspension is API-only for now",
+      "requires_product_owner_acknowledgement": true
+    },
+    {
+      "id": "D-36",
+      "summary": "No independent review",
+      "reason": "no reviewer adapter configured",
+      "impact": "gate recorded as verified_pending_review",
+      "requires_product_owner_acknowledgement": true
+    }
+  ],
+  "notes": [
+    "the JWT filter now reads the account status once per authenticated request; that is one extra query per call and the price of enforcing suspension",
+    "hiding a listing is refused for its own seller, and a suspended account cannot act even with a valid token",
+    "restore returns an auction to ACTIVE only while its window is open, otherwise EXPIRED"
+  ],
+  "self_review_fixes": [
+    "the staff check compared Role enum values with String literals, so every moderator call returned 403 and no audit row was written; the seven tests caught it immediately once the toolchain was restored"
+  ]
+}
