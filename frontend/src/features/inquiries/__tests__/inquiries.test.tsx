@@ -31,7 +31,60 @@ const thread = {
   ],
 };
 
+const listingDetail = {
+  id: 'l-1',
+  title: 'Vintage camera',
+  primaryImageUrl: null,
+  saleMode: 'FIXED_PRICE',
+  price: { amountMinor: 5000, currency: 'EUR' },
+  currentHighBid: null,
+  bidCount: 0,
+  endsAt: null,
+  timeRemainingSeconds: 0,
+  reserveMet: false,
+  seller: { id: 'u-seller', displayName: 'Sam Seller', city: 'Berlin', contact: null },
+  category: { slug: 'cameras', name: 'Cameras' },
+  status: 'ACTIVE',
+  description: 'A working rangefinder from 1968.',
+  condition: 'GOOD',
+  images: [],
+  auction: null,
+  canBid: false,
+  canBuyNow: false,
+};
+
+function problem(code: string, detail: string) {
+  return HttpResponse.json(
+    { type: 'https://marketplace.example/problems/forbidden', title: 'Seller cannot buy', status: 403, detail, code },
+    { status: 403, headers: { 'Content-Type': 'application/problem+json' } },
+  );
+}
+
 describe('FEAT-009 inquiries UI', () => {
+  it('AC-101 hides the inquiry action on the seller\'s own listing', async () => {
+    server.use(http.get('/api/v1/catalog/listings/:id', () => HttpResponse.json(listingDetail)));
+    renderApp({ path: '/listings/l-1', session: seller });
+
+    expect(await screen.findByText(/this is your listing/i)).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /ask the seller/i })).not.toBeInTheDocument();
+  });
+
+  it('AC-101 shows the reason when the server refuses the inquiry', async () => {
+    server.use(
+      http.get('/api/v1/catalog/listings/:id', () => HttpResponse.json(listingDetail)),
+      http.post('/api/v1/inquiries', () =>
+        problem('MARKETPLACE_SELF_PURCHASE', 'You cannot open an inquiry on your own listing'),
+      ),
+    );
+    renderApp({ path: '/listings/l-1', session: buyer });
+
+    await userEvent.click(await screen.findByRole('button', { name: /ask the seller/i }));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'You cannot open an inquiry on your own listing.',
+    );
+  });
+
   it('AC-100 lists conversations with the other party and message count', async () => {
     server.use(
       http.get('/api/v1/inquiries', () =>
