@@ -35,25 +35,42 @@ export function formatRemaining(seconds: number): string {
 
 export function ListingCard({ listing }: { listing: CatalogListing }) {
   const amount = listing.saleMode === 'AUCTION' ? listing.currentHighBid ?? listing.price : listing.price;
+  const ended = listing.saleMode === 'AUCTION' && listing.timeRemainingSeconds <= 0;
   return (
     <li className="listing-card">
-      {listing.primaryImageUrl ? (
-        <img src={listing.primaryImageUrl} alt="" className="listing-card__image" />
-      ) : null}
-      <h2>
-        <Link to={`/listings/${listing.id}`}>{listing.title}</Link>
-      </h2>
-      <p className="listing-card__category">{listing.category.name}</p>
-      {amount ? <p className="listing-card__price">{formatMoney(amount)}</p> : null}
-      {listing.saleMode === 'AUCTION' ? (
-        <p className="listing-card__auction">
-          {listing.bidCount} bid{listing.bidCount === 1 ? '' : 's'} · {formatRemaining(listing.timeRemainingSeconds)}
+      <Link to={`/listings/${listing.id}`} tabIndex={-1} aria-hidden="true">
+        <div
+          className={
+            listing.primaryImageUrl
+              ? 'listing-card__image'
+              : 'listing-card__image listing-card__image--empty'
+          }
+        >
+          {listing.primaryImageUrl ? (
+            <img src={listing.primaryImageUrl} alt="" loading="lazy" />
+          ) : null}
+        </div>
+      </Link>
+      <div className="listing-card__body">
+        <p className="listing-card__category">{listing.category.name}</p>
+        <h2>
+          <Link to={`/listings/${listing.id}`}>{listing.title}</Link>
+        </h2>
+        {amount ? <p className="listing-card__price">{formatMoney(amount)}</p> : null}
+        {listing.saleMode === 'AUCTION' ? (
+          <p className="listing-card__auction">
+            {ended
+              ? 'Auction ended'
+              : `${listing.bidCount} bid${listing.bidCount === 1 ? '' : 's'} · ${formatRemaining(listing.timeRemainingSeconds)}`}
+          </p>
+        ) : (
+          <span className="badge">Buy now</span>
+        )}
+        <p className="listing-card__seller">
+          {listing.seller.displayName}
+          {listing.seller.city ? `, ${listing.seller.city}` : ''}
         </p>
-      ) : null}
-      <p className="listing-card__seller">
-        {listing.seller.displayName}
-        {listing.seller.city ? `, ${listing.seller.city}` : ''}
-      </p>
+      </div>
     </li>
   );
 }

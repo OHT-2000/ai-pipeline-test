@@ -12,5 +12,7 @@ public interface ObjectStorage {
 
     Optional<byte[]> read(String objectKey);
 
+    void put(String objectKey, byte[] bytes, String contentType);
+
     void delete(String objectKey);
 }
