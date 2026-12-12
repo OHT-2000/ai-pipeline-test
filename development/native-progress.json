@@ -2,7 +2,7 @@
   "mode": "native-checkpoint",
   "baseline_id": "baseline-1",
   "baseline_sha256": "a680950a1cbaa8f65634946f633bf0d8cae10ea884d550cc515cc0da887583f0",
-  "updated_at": "2026-12-11T14:55:37Z",
+  "updated_at": "2026-12-12T13:16:41Z",
   "runner_state": "untouched \u2014 development-state.json still reports every feature as pending",
   "reconciliation_required": true,
   "features": {
@@ -270,7 +270,38 @@
       "outstanding": "read receipts (D-33); independent review"
     },
     "FEAT-010": {
-      "status": "pending"
+      "status": "verified_pending_review",
+      "completed_at": "2026-12-12T13:16:41Z",
+      "attempts": 2,
+      "coder_evidence": "development/reports/FEAT-010/native-coder.json",
+      "checks": [
+        {
+          "id": "backend-tests",
+          "exit_code": 0
+        },
+        {
+          "id": "backend-static",
+          "exit_code": 0
+        },
+        {
+          "id": "backend-regression",
+          "exit_code": 0
+        },
+        {
+          "id": "frontend-tests",
+          "exit_code": 0
+        },
+        {
+          "id": "frontend-lint",
+          "exit_code": 0
+        },
+        {
+          "id": "frontend-typecheck",
+          "exit_code": 0
+        }
+      ],
+      "review_verdict": "not_reviewed",
+      "outstanding": "suspend/unsuspend UI (D-35); independent review"
     },
     "FEAT-011": {
       "status": "pending"
