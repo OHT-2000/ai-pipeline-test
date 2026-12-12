@@ -104,7 +104,7 @@ export function ListingDetailPage() {
             {item.seller.contact.phone ? <span> · {item.seller.contact.phone}</span> : null}
           </p>
         ) : session ? (
-          <AskSellerButton listingId={item.id} />
+          <AskSellerButton listingId={item.id} sellerId={item.seller.id} />
         ) : (
           <p>
             <Link to="/login">Log in to ask the seller</Link>
