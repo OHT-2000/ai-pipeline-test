@@ -1,5 +1,6 @@
 package com.marketplace.demo;
 
+import com.marketplace.identity.application.PasswordHasher;
 import com.marketplace.selling.application.ObjectStorage;
 import java.io.ByteArrayOutputStream;
 import java.nio.charset.StandardCharsets;
@@ -107,12 +108,16 @@ public class DemoCatalogSeeder implements ApplicationRunner {
                     + "and nothing is missing. Extra photos on request.",
     };
 
+    private static final String DEMO_PASSWORD = "Demo1234!";
+
     private final JdbcTemplate jdbc;
     private final ObjectStorage storage;
+    private final PasswordHasher passwordHasher;
 
-    public DemoCatalogSeeder(JdbcTemplate jdbc, ObjectStorage storage) {
+    public DemoCatalogSeeder(JdbcTemplate jdbc, ObjectStorage storage, PasswordHasher passwordHasher) {
         this.jdbc = jdbc;
         this.storage = storage;
+        this.passwordHasher = passwordHasher;
     }
 
     @Override
@@ -206,9 +211,11 @@ public class DemoCatalogSeeder implements ApplicationRunner {
             }
             UUID id = UUID.randomUUID();
             jdbc.update("""
-                    insert into app_user (id, email, display_name, city, status, email_verified_at, created_at, updated_at)
-                    values (?, ?, ?, ?, 'ACTIVE', now(), now(), now())
-                    """, id, email, name, CITIES.get(SELLERS.indexOf(name)));
+                    insert into app_user (id, email, password_hash, display_name, city, status,
+                        email_verified_at, created_at, updated_at)
+                    values (?, ?, ?, ?, ?, 'ACTIVE', now(), now(), now())
+                    """, id, email, passwordHasher.hash(DEMO_PASSWORD), name,
+                    CITIES.get(SELLERS.indexOf(name)));
             return id;
         }).toList();
     }
