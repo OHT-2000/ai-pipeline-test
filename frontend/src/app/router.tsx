@@ -11,6 +11,7 @@ import { ResetPasswordPage } from '../features/auth/ResetPasswordPage';
 import { CatalogPage } from '../features/catalog/CatalogPage';
 import { HomePage } from '../features/home/HomePage';
 import { InquiriesPage } from '../features/inquiries/InquiriesPage';
+import { InquiryThreadPage } from '../features/inquiries/InquiryThreadPage';
 import { ListingDetailPage } from '../features/listing/ListingDetailPage';
 import { ModerationPage } from '../features/moderation/ModerationPage';
 import { OrderDetailPage } from '../features/orders/OrderDetailPage';
@@ -67,6 +68,14 @@ export const routes: RouteObject[] = [
         element: (
           <RequireAuth>
             <InquiriesPage />
+          </RequireAuth>
+        ),
+      },
+      {
+        path: 'inquiries/:id',
+        element: (
+          <RequireAuth>
+            <InquiryThreadPage />
           </RequireAuth>
         ),
       },

@@ -236,7 +236,38 @@
       "outstanding": "independent review"
     },
     "FEAT-009": {
-      "status": "pending"
+      "status": "verified_pending_review",
+      "completed_at": "2026-12-11T15:13:55Z",
+      "attempts": 1,
+      "coder_evidence": "development/reports/FEAT-009/native-coder.json",
+      "checks": [
+        {
+          "id": "backend-tests",
+          "exit_code": 0
+        },
+        {
+          "id": "backend-static",
+          "exit_code": 0
+        },
+        {
+          "id": "backend-regression",
+          "exit_code": 0
+        },
+        {
+          "id": "frontend-tests",
+          "exit_code": 0
+        },
+        {
+          "id": "frontend-lint",
+          "exit_code": 0
+        },
+        {
+          "id": "frontend-typecheck",
+          "exit_code": 0
+        }
+      ],
+      "review_verdict": "not_reviewed",
+      "outstanding": "read receipts (D-33); independent review"
     },
     "FEAT-010": {
       "status": "pending"
