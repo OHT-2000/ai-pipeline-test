@@ -2,7 +2,7 @@
   "mode": "native-checkpoint",
   "baseline_id": "baseline-1",
   "baseline_sha256": "a680950a1cbaa8f65634946f633bf0d8cae10ea884d550cc515cc0da887583f0",
-  "updated_at": "2026-12-12T15:58:27Z",
+  "updated_at": "2026-12-12T16:40:58Z",
   "runner_state": "untouched \u2014 development-state.json still reports every feature as pending",
   "reconciliation_required": true,
   "features": {
@@ -326,7 +326,26 @@
       "outstanding": "admin UI (D-37); duplicate slug semantics (D-38); image URL sourcing (D-39)"
     },
     "FEAT-012": {
-      "status": "pending"
+      "status": "verified_pending_review",
+      "completed_at": "2026-12-12T16:40:58Z",
+      "attempts": 1,
+      "coder_evidence": "development/reports/FEAT-012/native-coder.json",
+      "checks": [
+        {
+          "id": "backend-tests",
+          "exit_code": 0
+        },
+        {
+          "id": "backend-static",
+          "exit_code": 0
+        },
+        {
+          "id": "backend-regression",
+          "exit_code": 0
+        }
+      ],
+      "review_verdict": "not_reviewed",
+      "outstanding": "metric_daily shape (D-41); scrape controller (D-42)"
     },
     "FEAT-013": {
       "status": "pending"

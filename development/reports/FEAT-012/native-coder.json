@@ -1,0 +1,105 @@
+{
+  "feature_id": "FEAT-012",
+  "baseline_id": "baseline-1",
+  "baseline_sha256": "a680950a1cbaa8f65634946f633bf0d8cae10ea884d550cc515cc0da887583f0",
+  "phase": "coder",
+  "mode": "native",
+  "agent": "coding-agent role pass \u2014 same session (no independent coder adapter configured)",
+  "completed_at": "2026-12-12T16:40:58Z",
+  "scope": "admin metrics and audit views, prometheus scrape, scheduled job run rows",
+  "checks": [
+    {
+      "id": "backend-tests",
+      "argv": [
+        "mvn",
+        "-B",
+        "-f",
+        "backend/pom.xml",
+        "test",
+        "-Dgroups=feature-012"
+      ],
+      "exit_code": 0,
+      "summary": "6 feature tests",
+      "evidence": "development/reports/FEAT-012/backend-verify.log"
+    },
+    {
+      "id": "backend-static",
+      "argv": [
+        "mvn",
+        "-B",
+        "-f",
+        "backend/pom.xml",
+        "verify"
+      ],
+      "exit_code": 0,
+      "summary": "107 tests, Checkstyle 0, PMD 0, SpotBugs 0",
+      "evidence": "development/reports/FEAT-012/backend-verify.log"
+    },
+    {
+      "id": "backend-regression",
+      "argv": [
+        "mvn",
+        "-B",
+        "-f",
+        "backend/pom.xml",
+        "verify"
+      ],
+      "exit_code": 0,
+      "summary": "all earlier feature tests pass in the same run",
+      "evidence": "development/reports/FEAT-012/backend-verify.log"
+    }
+  ],
+  "acceptance_criteria": {
+    "AC-130": [
+      "TelemetryApiTest.onlyAdminReadsMetrics"
+    ],
+    "AC-131": [
+      "TelemetryApiTest.countersFollowEvents"
+    ],
+    "AC-132": [
+      "TelemetryApiTest.metricsCarryNoIdentifiers"
+    ],
+    "AC-133": [
+      "PiiLogGuardTest.noPiiReachesTheLogs"
+    ],
+    "AC-134": [
+      "ActuatorEndpointTest.actuatorEndpoints"
+    ],
+    "AC-135": [
+      "TelemetryApiTest.schedulerTickIsRecorded"
+    ]
+  },
+  "deviations": [
+    {
+      "id": "D-41",
+      "summary": "Business counters are computed on read from the source tables instead of a metric_daily table",
+      "reason": "a derived count cannot double count on replay and needs no backfill",
+      "impact": "no metric_daily table; the response shape is unchanged",
+      "requires_product_owner_acknowledgement": true
+    },
+    {
+      "id": "D-42",
+      "summary": "The prometheus scrape path is served by a controller",
+      "reason": "the actuator auto-configuration created only a simple registry and never mapped the endpoint",
+      "impact": "/actuator/prometheus answers with the registry scrape output",
+      "requires_product_owner_acknowledgement": true
+    },
+    {
+      "id": "D-43",
+      "summary": "No independent review",
+      "reason": "no reviewer adapter configured",
+      "impact": "gate recorded as verified_pending_review",
+      "requires_product_owner_acknowledgement": true
+    }
+  ],
+  "notes": [
+    "the PII guard passes against registration, login and a message: no address, bearer token or message body reached a log line",
+    "metrics carry names, dates and integers only, so nothing in the payload can be joined back to a person",
+    "every scheduler tick now leaves a scheduled_job_run row with claimed and failed counts"
+  ],
+  "self_review_fixes": [
+    "the migration is idempotent because the test database already held the table from an earlier context",
+    "the actuator check moved to a real HTTP test; MockMvc never saw the endpoint",
+    "the job run assertion became relative because the timer can fire during the test"
+  ]
+}
