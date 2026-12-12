@@ -1,5 +1,7 @@
 app:
   version: ${APP_VERSION:dev}
+  demo:
+    seed: ${DEMO_SEED:false}
   storage:
     endpoint: ${STORAGE_ENDPOINT:}
     region: ${STORAGE_REGION:eu-central-1}

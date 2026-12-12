@@ -97,6 +97,11 @@ public class S3ObjectStorage implements ObjectStorage {
         }
     }
 
+    @Override
+    public void put(String objectKey, byte[] bytes, String contentType) {
+        putObject(objectKey, bytes, contentType);
+    }
+
     /** Direct write used by tests and the seeding tools; application code only presigns. */
     public void putObject(String objectKey, byte[] bytes, String contentType) {
         client.putObject(PutObjectRequest.builder().bucket(bucket).key(objectKey).contentType(contentType).build(),

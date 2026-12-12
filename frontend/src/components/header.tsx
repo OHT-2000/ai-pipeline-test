@@ -1,9 +1,12 @@
-import { Link } from 'react-router-dom';
+import { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import { useSession } from '../app/providers';
 import { hasRole, isStaff } from '../lib/session';
 
 export function Header() {
   const { session, signOut } = useSession();
+  const navigate = useNavigate();
+  const [query, setQuery] = useState('');
 
   return (
     <header className="site-header">
@@ -14,6 +17,29 @@ export function Header() {
         <Link className="brand" to="/">
           Marketplace
         </Link>
+
+        <form
+          className="header-search"
+          role="search"
+          onSubmit={(event) => {
+            event.preventDefault();
+            const trimmed = query.trim();
+            navigate(trimmed ? `/catalog?query=${encodeURIComponent(trimmed)}` : '/catalog');
+          }}
+        >
+          <label htmlFor="site-search" className="skip-link">
+            Find listings
+          </label>
+          <input
+            id="site-search"
+            type="search"
+            placeholder="Search cameras, watches, furniture…"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+          />
+          <button type="submit">Find</button>
+        </form>
+
         <nav aria-label="Primary">
           <ul className="nav-list">
             <li>
@@ -22,7 +48,9 @@ export function Header() {
             {session ? (
               <>
                 <li>
-                  <Link to="/sell">Sell</Link>
+                  <Link to="/sell" className="nav-cta">
+                    Sell
+                  </Link>
                 </li>
                 <li>
                   <Link to="/orders">Orders</Link>
@@ -55,7 +83,9 @@ export function Header() {
                   <Link to="/login">Log in</Link>
                 </li>
                 <li>
-                  <Link to="/register">Register</Link>
+                  <Link to="/register" className="nav-cta">
+                    Register
+                  </Link>
                 </li>
               </>
             )}
