@@ -17,17 +17,12 @@ services:
       timeout: 3s
       retries: 20
 
-  minio:
-    image: minio/minio:latest
-    command: server /data --console-address ":9001"
-    environment:
-      MINIO_ROOT_USER: minio
-      MINIO_ROOT_PASSWORD: minio12345
+  storage:
+    # S3-compatible store for local work. Moto keeps objects in memory, so a reset
+    # (docker compose down -v) also re-seeds the catalogue with matching images.
+    image: motoserver/moto:latest
     ports:
-      - "9000:9000"
-      - "9001:9001"
-    volumes:
-      - miniodata:/data
+      - "9000:5000"
 
   backend:
     build:
@@ -37,10 +32,10 @@ services:
       DB_USER: marketplace
       DB_PASSWORD: marketplace
       JWT_SECRET: ${JWT_SECRET:-local-dev-only-change-me}
-      STORAGE_ENDPOINT: http://minio:9000
+      STORAGE_ENDPOINT: http://storage:9000
       STORAGE_PUBLIC_ENDPOINT: http://localhost:9000
-      STORAGE_ACCESS_KEY: minio
-      STORAGE_SECRET_KEY: minio12345
+      STORAGE_ACCESS_KEY: local
+      STORAGE_SECRET_KEY: localsecret
       STORAGE_BUCKET: listing-images
       DEMO_SEED: "true"
       APP_BASE_URL: http://localhost:8080
@@ -49,6 +44,8 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
+      storage:
+        condition: service_started
     ports:
       - "8080:8080"
 
@@ -63,4 +60,3 @@ services:
 
 volumes:
   pgdata:
-  miniodata:
