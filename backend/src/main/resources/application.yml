@@ -3,7 +3,8 @@ app:
   demo:
     seed: ${DEMO_SEED:false}
   storage:
-    endpoint: ${STORAGE_ENDPOINT:}
+    endpoint: ${STORAGE_ENDPOINT:http://localhost:9000}
+    public-endpoint: ${STORAGE_PUBLIC_ENDPOINT:${STORAGE_ENDPOINT:http://localhost:9000}}
     region: ${STORAGE_REGION:eu-central-1}
     bucket: ${STORAGE_BUCKET:marketplace-media}
     access-key: ${STORAGE_ACCESS_KEY:local}

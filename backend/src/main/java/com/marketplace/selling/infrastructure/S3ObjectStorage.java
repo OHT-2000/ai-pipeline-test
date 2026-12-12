@@ -1,9 +1,12 @@
 package com.marketplace.selling.infrastructure;
 
 import com.marketplace.selling.application.ObjectStorage;
+import jakarta.annotation.PostConstruct;
 import java.net.URI;
 import java.time.Duration;
 import java.util.Optional;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 import software.amazon.awssdk.auth.credentials.AwsBasicCredentials;
@@ -11,6 +14,9 @@ import software.amazon.awssdk.auth.credentials.StaticCredentialsProvider;
 import software.amazon.awssdk.core.sync.RequestBody;
 import software.amazon.awssdk.regions.Region;
 import software.amazon.awssdk.services.s3.S3Client;
+import software.amazon.awssdk.services.s3.S3Configuration;
+import software.amazon.awssdk.services.s3.model.CORSRule;
+import software.amazon.awssdk.services.s3.model.CORSConfiguration;
 import software.amazon.awssdk.services.s3.model.DeleteObjectRequest;
 import software.amazon.awssdk.services.s3.model.GetObjectRequest;
 import software.amazon.awssdk.services.s3.model.PutObjectRequest;
@@ -25,15 +31,27 @@ import software.amazon.awssdk.services.s3.presigner.model.PutObjectPresignReques
 @Component
 public class S3ObjectStorage implements ObjectStorage {
 
+    private static final Logger log = LoggerFactory.getLogger(S3ObjectStorage.class);
+
     private final S3Client client;
     private final S3Presigner presigner;
     private final String bucket;
 
+    /**
+     * The browser signs against a public host while the server talks to the container host; both
+     * must be explicit or a presigned URL points somewhere the browser cannot reach.
+     */
     public S3ObjectStorage(@Value("${app.storage.endpoint:}") String endpoint,
+                           @Value("${app.storage.public-endpoint:${app.storage.endpoint:}}") String publicEndpoint,
                            @Value("${app.storage.region:eu-central-1}") String region,
                            @Value("${app.storage.bucket:marketplace-media}") String bucket,
                            @Value("${app.storage.access-key:local}") String accessKey,
                            @Value("${app.storage.secret-key:localsecret}") String secretKey) {
+        if (endpoint == null || endpoint.isBlank()) {
+            throw new IllegalStateException(
+                    "app.storage.endpoint is required. Set STORAGE_ENDPOINT (for example "
+                            + "http://localhost:9000 for MinIO) so uploads do not fall back to AWS S3.");
+        }
         this.bucket = bucket;
         StaticCredentialsProvider credentials = StaticCredentialsProvider.create(
                 AwsBasicCredentials.create(accessKey, secretKey));
@@ -43,11 +61,11 @@ public class S3ObjectStorage implements ObjectStorage {
                 .forcePathStyle(true);
         var presignerBuilder = S3Presigner.builder()
                 .region(Region.of(region))
-                .credentialsProvider(credentials);
-        if (endpoint != null && !endpoint.isBlank()) {
-            clientBuilder.endpointOverride(URI.create(endpoint));
-            presignerBuilder.endpointOverride(URI.create(endpoint));
-        }
+                .credentialsProvider(credentials)
+                .serviceConfiguration(S3Configuration.builder().pathStyleAccessEnabled(true).build());
+        clientBuilder.endpointOverride(URI.create(endpoint));
+        String signingHost = publicEndpoint == null || publicEndpoint.isBlank() ? endpoint : publicEndpoint;
+        presignerBuilder.endpointOverride(URI.create(signingHost));
         this.client = clientBuilder.build();
         this.presigner = presignerBuilder.build();
     }
@@ -94,6 +112,29 @@ public class S3ObjectStorage implements ObjectStorage {
         boolean exists = client.listBuckets().buckets().stream().anyMatch(b -> b.name().equals(bucket));
         if (!exists) {
             client.createBucket(builder -> builder.bucket(bucket));
+        }
+    }
+
+    /**
+     * A browser PUT to a presigned URL is a cross-origin request. Without a CORS policy the
+     * request is blocked before a single byte is sent, which looks like a storage outage.
+     */
+    @PostConstruct
+    void prepareBucket() {
+        try {
+            ensureBucket();
+            client.putBucketCors(builder -> builder.bucket(bucket).corsConfiguration(
+                    CORSConfiguration.builder().corsRules(CORSRule.builder()
+                            .allowedMethods("GET", "PUT", "HEAD")
+                            .allowedOrigins("*")
+                            .allowedHeaders("*")
+                            .exposeHeaders("ETag")
+                            .maxAgeSeconds(3000)
+                            .build()).build()));
+            log.info("Object storage bucket {} is ready and accepts browser uploads", bucket);
+        } catch (RuntimeException failure) {
+            log.warn("Could not prepare object storage bucket {}: {}. Uploads from the browser may be "
+                    + "blocked by CORS.", bucket, failure.getMessage());
         }
     }
 

@@ -67,13 +67,21 @@ async function uploadOne(
     contentType: file.type || 'image/jpeg',
     byteSize: file.size,
   });
-  const put = await fetch(intent.uploadUrl, {
-    method: 'PUT',
-    headers: { 'Content-Type': file.type || 'image/jpeg' },
-    body: file,
-  });
+  let put: Response;
+  try {
+    put = await fetch(intent.uploadUrl, {
+      method: 'PUT',
+      headers: { 'Content-Type': file.type || 'image/jpeg' },
+      body: file,
+    });
+  } catch {
+    throw new Error(
+      'Could not reach the image store. The upload URL points at a host this browser cannot use — ' +
+        'check that storage is running and that it allows uploads from this origin.',
+    );
+  }
   if (!put.ok) {
-    throw new Error(`Storage refused ${file.name} (${put.status}).`);
+    throw new Error(`The image store refused ${file.name} (${put.status}).`);
   }
   await api.post(`/api/v1/media/${intent.mediaId}/complete`, {});
   return intent.mediaId;
