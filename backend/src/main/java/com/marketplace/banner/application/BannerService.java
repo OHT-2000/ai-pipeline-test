@@ -19,7 +19,7 @@ import org.springframework.transaction.annotation.Transactional;
 public class BannerService {
 
     public record Request(String title, UUID mediaId, String imageUrl, String altText, String targetUrl,
-                          String slot, Instant startsAt, Instant endsAt) {
+                          String slot, Instant startsAt, Instant endsAt, Boolean active) {
     }
 
     private final BannerRepository repo;
@@ -39,7 +39,7 @@ public class BannerService {
         Banner draft = new Banner(UUID.randomUUID(), request.title().trim(), request.mediaId(),
                 request.imageUrl(), request.altText(), request.targetUrl(),
                 Banner.Slot.parse(request.slot()).orElseThrow().name(), request.startsAt(), request.endsAt(),
-                true, 1, clock.instant(), null);
+                request.active() == null || request.active(), 1, clock.instant(), null);
         UUID id = repo.insert(draft, actor);
         return Result.ok(BannerViews.AdminBanner.from(repo.find(id).orElseThrow()));
     }
@@ -60,7 +60,8 @@ public class BannerService {
         }
         Banner next = new Banner(current.id(), request.title().trim(), request.mediaId(), request.imageUrl(),
                 request.altText(), request.targetUrl(), Banner.Slot.parse(request.slot()).orElseThrow().name(),
-                request.startsAt(), request.endsAt(), current.active(), current.version() + 1,
+                request.startsAt(), request.endsAt(),
+                request.active() == null ? current.active() : request.active(), current.version() + 1,
                 current.createdAt(), null);
         if (!repo.update(next, current.version())) {
             return Result.err(DomainError.of(ErrorCodes.VERSION_CONFLICT, "The banner changed since you loaded it"));

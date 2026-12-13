@@ -4,6 +4,9 @@ import { RequireAuth } from '../components/requireAuth';
 import { RequireRole } from '../components/requireRole';
 import { ProfilePage } from '../features/account/ProfilePage';
 import { UserListPage } from '../features/admin-users/UserListPage';
+import { BannerAdminPage } from '../features/banners/BannerAdminPage';
+import { AuditLogPage } from '../features/admin-metrics/AuditLogPage';
+import { MetricsDashboardPage } from '../features/admin-metrics/MetricsDashboardPage';
 import { LoginPage } from '../features/auth/LoginPage';
 import { ForgotPasswordPage } from '../features/auth/ForgotPasswordPage';
 import { RegisterPage } from '../features/auth/RegisterPage';
@@ -92,6 +95,30 @@ export const routes: RouteObject[] = [
         element: (
           <RequireRole roles={['ADMIN']}>
             <UserListPage />
+          </RequireRole>
+        ),
+      },
+      {
+        path: 'admin/banners',
+        element: (
+          <RequireRole roles={['ADMIN']}>
+            <BannerAdminPage />
+          </RequireRole>
+        ),
+      },
+      {
+        path: 'admin/metrics',
+        element: (
+          <RequireRole roles={['ADMIN']}>
+            <MetricsDashboardPage />
+          </RequireRole>
+        ),
+      },
+      {
+        path: 'admin/audit',
+        element: (
+          <RequireRole roles={['ADMIN']}>
+            <AuditLogPage />
           </RequireRole>
         ),
       },

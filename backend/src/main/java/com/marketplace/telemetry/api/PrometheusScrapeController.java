@@ -5,8 +5,9 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
- * AC-134: the scrape path is served here because the actuator auto-configuration does not map it in
- * this application, leaving the Prometheus endpoint unavailable.
+ * AC-134: the scrape path is served from the application registry. The actuator endpoint is not
+ * mapped in every context and scrapes an empty registry where it is, which answered 200 with no
+ * metrics.
  */
 @RestController
 public class PrometheusScrapeController {

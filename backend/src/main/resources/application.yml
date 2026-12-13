@@ -54,7 +54,9 @@ management:
   endpoints:
     web:
       exposure:
-        include: health,info,prometheus
+        # The scrape path is served by PrometheusScrapeController: the actuator endpoint is not
+        # mapped in every context, which silently returned an empty scrape.
+        include: health,info
   endpoint:
     health:
       probes:

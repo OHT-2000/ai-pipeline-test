@@ -31,7 +31,7 @@ import org.springframework.web.bind.annotation.RestController;
 public class AdminBannerController {
 
     public record BannerRequest(String title, UUID mediaId, String imageUrl, String altText, String targetUrl,
-                                String slot, Instant startsAt, Instant endsAt, Integer version) {
+                                String slot, Instant startsAt, Instant endsAt, Boolean active, Integer version) {
     }
 
     public record CategoryRequest(String slug, String name, Integer sortOrder, Boolean active) {
@@ -148,7 +148,7 @@ public class AdminBannerController {
 
     private static BannerService.Request toServiceRequest(BannerRequest body) {
         return body == null ? null : new BannerService.Request(body.title(), body.mediaId(), body.imageUrl(),
-                body.altText(), body.targetUrl(), body.slot(), body.startsAt(), body.endsAt());
+                body.altText(), body.targetUrl(), body.slot(), body.startsAt(), body.endsAt(), body.active());
     }
 
     private static boolean allowed(AuthenticatedUser caller, HttpServletRequest request) {

@@ -55,11 +55,11 @@ public class JdbcBannerRepository implements BannerRepository {
     public boolean update(Banner banner, int expectedVersion) {
         return jdbc.update("""
                 update banner set title = ?, media_id = ?, image_url = ?, alt_text = ?, target_url = ?, slot = ?,
-                    starts_at = ?, ends_at = ?, version = version + 1
+                    starts_at = ?, ends_at = ?, active = ?, version = version + 1
                 where id = ? and version = ? and deleted_at is null
                 """, banner.title(), banner.mediaId(), banner.imageUrl(), banner.altText(), banner.targetUrl(),
-                banner.slot(), Timestamp.from(banner.startsAt()), Timestamp.from(banner.endsAt()), banner.id(),
-                expectedVersion) == 1;
+                banner.slot(), Timestamp.from(banner.startsAt()), Timestamp.from(banner.endsAt()), banner.active(),
+                banner.id(), expectedVersion) == 1;
     }
 
     @Override

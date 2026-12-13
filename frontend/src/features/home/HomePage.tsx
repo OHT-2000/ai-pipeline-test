@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { PageShell } from '../../components/pageShell';
+import { BannerSlot } from '../banners/BannerSlot';
 
 export function HomePage() {
   return (
@@ -7,9 +8,7 @@ export function HomePage() {
       title="Marketplace"
       description="Buy and sell through auctions or fixed-price listings."
     >
-      <section className="banner-slot" aria-label="Promotions">
-        <p>Promotions appear here.</p>
-      </section>
+      <BannerSlot slot="HOME_HERO" />
       <p>
         <Link className="button" to="/catalog">
           Browse listings
