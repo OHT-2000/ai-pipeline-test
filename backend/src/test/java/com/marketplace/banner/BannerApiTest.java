@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -124,6 +125,33 @@ class BannerApiTest extends AbstractIntegrationTest {
         assertThat(moderatorCall.getStatus()).isEqualTo(403);
         assertThat(json.readTree(moderatorCall.getContentAsString()).get("code").asText())
                 .isEqualTo("MARKETPLACE_FORBIDDEN");
+    }
+
+    @Test
+    @DisplayName("AC-122 an inactive banner is served only once an admin activates it")
+    void activeFlagControlsServing() throws Exception {
+        User admin = register("admin", "ADMIN");
+        Instant now = Instant.now();
+        Map<String, Object> body = bannerBody("CATALOG_SIDE", now.minus(1, ChronoUnit.HOURS),
+                now.plus(1, ChronoUnit.DAYS));
+        body.put("active", false);
+
+        MockHttpServletResponse created = create(admin.token(), body);
+        assertThat(created.getStatus()).isEqualTo(201);
+        JsonNode view = json.readTree(created.getContentAsString());
+        assertThat(view.get("active").asBoolean()).isFalse();
+        assertThat(served("CATALOG_SIDE")).isEmpty();
+
+        body.put("active", true);
+        body.put("version", view.get("version").asInt());
+        MockHttpServletResponse updated = mvc.perform(put("/api/v1/admin/banners/" + view.get("id").asText())
+                .header(HttpHeaders.AUTHORIZATION, "Bearer " + admin.token())
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(json.writeValueAsString(body))).andReturn().getResponse();
+
+        assertThat(updated.getStatus()).isEqualTo(200);
+        assertThat(json.readTree(updated.getContentAsString()).get("active").asBoolean()).isTrue();
+        assertThat(served("CATALOG_SIDE")).hasSize(1);
     }
 
     @Test

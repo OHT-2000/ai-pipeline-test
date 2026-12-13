@@ -64,9 +64,20 @@ export function Header() {
                   </li>
                 ) : null}
                 {hasRole(session, 'ADMIN') ? (
-                  <li>
-                    <Link to="/admin">Administration</Link>
-                  </li>
+                  <>
+                    <li>
+                      <Link to="/admin">Administration</Link>
+                    </li>
+                    <li>
+                      <Link to="/admin/banners">Banners</Link>
+                    </li>
+                    <li>
+                      <Link to="/admin/metrics">Metrics</Link>
+                    </li>
+                    <li>
+                      <Link to="/admin/audit">Audit log</Link>
+                    </li>
+                  </>
                 ) : null}
                 <li>
                   <Link to="/account">{session.user.displayName}</Link>
