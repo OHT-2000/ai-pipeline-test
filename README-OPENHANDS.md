@@ -44,6 +44,16 @@ Running the backend outside compose? Start the store first (`docker compose -f i
 
 The storage bucket is created on startup and given a CORS policy that allows browser uploads.
 
-The seed creates six sellers, one per city. They can log in with the password `Demo1234!`, for example `demo.marta.okafor@example.test`, which is useful for checking a listing from the seller's side.
+The seed creates six sellers, one per city, plus two staff accounts. All of them use the password
+`Demo1234!`:
+
+| Account | Roles | Reaches |
+|---|---|---|
+| `demo.admin@example.test` | `ADMIN`, `USER` | `/admin` and `/moderation` |
+| `demo.moderator@example.test` | `MODERATOR`, `USER` | `/moderation` |
+| `demo.marta.okafor@example.test` | `USER` | seller-side views of their listings |
+
+These exist only while `DEMO_SEED=true`, which the compose file sets for local work. Production leaves
+`app.demo.seed` at its default of `false`.
 
 MinIO's community images are no longer published to Docker Hub, Quay, GHCR or Bitnami, so the compose file uses `motoserver/moto`. Moto holds objects in memory: restarting it empties the bucket while Postgres keeps its rows. The seeder notices and rewrites the missing tiles, but a full reset is cleaner: `docker compose -f infra/docker-compose.yml down -v` then `up --build`.

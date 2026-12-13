@@ -38,6 +38,12 @@ public class DemoCatalogSeeder implements ApplicationRunner {
     private static final List<String> CITIES = List.of(
             "Lisbon", "Berlin", "Porto", "Krakow", "Utrecht", "Ghent");
 
+    /** display name, email, role, city — seeded so the staff screens can be reached. */
+    private static final String[][] STAFF = {
+            {"Demo Admin", "demo.admin@example.test", "ADMIN", "Lisbon"},
+            {"Demo Moderator", "demo.moderator@example.test", "MODERATOR", "Berlin"},
+    };
+
     /** title, category, condition, sale mode, price in EUR. */
     private static final String[][] ITEMS = {
             {"Nikon FM2 with 50mm lens", "Cameras", "NEW", "FIXED_PRICE", "420.00"},
@@ -123,6 +129,7 @@ public class DemoCatalogSeeder implements ApplicationRunner {
     @Override
     @Transactional
     public void run(ApplicationArguments args) {
+        ensureStaff();
         Long live = jdbc.queryForObject("select count(*) from listing where status = 'ACTIVE'", Long.class);
         if (live != null && live > 0) {
             log.info("Demo catalogue seed skipped: {} live listings already exist", live);
@@ -203,21 +210,37 @@ public class DemoCatalogSeeder implements ApplicationRunner {
     }
 
     private List<UUID> ensureSellers() {
-        return SELLERS.stream().map(name -> {
-            String email = "demo." + name.toLowerCase().replace(' ', '.') + "@example.test";
-            List<UUID> existing = jdbc.queryForList("select id from app_user where email = ?", UUID.class, email);
-            if (!existing.isEmpty()) {
-                return existing.get(0);
+        return SELLERS.stream()
+                .map(name -> ensureUser(name, "demo." + name.toLowerCase().replace(' ', '.') + "@example.test",
+                        CITIES.get(SELLERS.indexOf(name))))
+                .toList();
+    }
+
+    private void ensureStaff() {
+        UUID adminId = null;
+        for (String[] member : STAFF) {
+            UUID id = ensureUser(member[0], member[1], member[3]);
+            jdbc.update("insert into user_role (user_id, role, granted_by) values (?, ?, ?) on conflict do nothing",
+                    id, member[2], adminId);
+            if ("ADMIN".equals(member[2])) {
+                adminId = id;
             }
-            UUID id = UUID.randomUUID();
-            jdbc.update("""
-                    insert into app_user (id, email, password_hash, display_name, city, status,
-                        email_verified_at, created_at, updated_at)
-                    values (?, ?, ?, ?, ?, 'ACTIVE', now(), now(), now())
-                    """, id, email, passwordHasher.hash(DEMO_PASSWORD), name,
-                    CITIES.get(SELLERS.indexOf(name)));
-            return id;
-        }).toList();
+            log.info("Demo staff account ready: {} ({})", member[1], member[2]);
+        }
+    }
+
+    private UUID ensureUser(String displayName, String email, String city) {
+        List<UUID> existing = jdbc.queryForList("select id from app_user where email = ?", UUID.class, email);
+        if (!existing.isEmpty()) {
+            return existing.get(0);
+        }
+        UUID id = UUID.randomUUID();
+        jdbc.update("""
+                insert into app_user (id, email, password_hash, display_name, city, status,
+                    email_verified_at, created_at, updated_at)
+                values (?, ?, ?, ?, ?, 'ACTIVE', now(), now(), now())
+                """, id, email, passwordHasher.hash(DEMO_PASSWORD), displayName, city);
+        return id;
     }
 
     private UUID categoryFor(String name, List<UUID> categories) {
